@@ -57,6 +57,15 @@
         .tabular-nums {
             font-variant-numeric: tabular-nums;
         }
+        .sort-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            width: 100%;
+            cursor: pointer;
+            user-select: none;
+        }
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
@@ -776,7 +785,7 @@
                 </div>
             </section>
 
-            <!-- 4 Tarjetas KPI (Afectadas por Zona, Sucursal y Por Cargo) -->
+            <!-- Fila 1 de Tarjetas KPI (Afectadas por Zona, Sucursal y Por Cargo) -->
             <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 items-stretch">
                 <article class="bg-white dark:bg-slate-900 rounded-lg p-3.5 border-2 border-slate-300 dark:border-slate-700 border-t-4 border-t-emerald-600 shadow-sm flex flex-col justify-between min-w-0">
                     <div>
@@ -823,15 +832,40 @@
                 </article>
             </section>
 
-            <!-- #5 TABLA POR ASISTENTE: Dejalle Ejecutivos -->
+            <!-- Fila 2 de Tarjetas KPI: Mejor Cruce Cesantía y Mejor Cruce Desgravamen -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-stretch">
+                <article class="bg-white dark:bg-slate-900 rounded-lg p-3.5 border-2 border-slate-300 dark:border-slate-700 border-t-4 border-t-orange-500 shadow-sm flex flex-col justify-between min-w-0">
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-orange-700 dark:text-orange-400">
+                            EJECUTIVO CON MEJOR CRUCE CESANTIA
+                        </span>
+                        <h2 id="ej-kpi5-nombre" class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white mt-1.5 leading-snug uppercase break-words">-</h2>
+                        <p id="ej-kpi5-sucursal" class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 mt-1">Sucursal: -</p>
+                    </div>
+                    <p id="ej-kpi5-detail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 tabular-nums">Cruce Seg. Ces.: 0.0% | Cump (Meta 45%): 0.0%</p>
+                </article>
+
+                <article class="bg-white dark:bg-slate-900 rounded-lg p-3.5 border-2 border-slate-300 dark:border-slate-700 border-t-4 border-t-cyan-600 shadow-sm flex flex-col justify-between min-w-0">
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-700 dark:text-cyan-400">
+                            EJECUTIVO CON MEJOR CRUCE DESGRAVAMEN
+                        </span>
+                        <h2 id="ej-kpi6-nombre" class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white mt-1.5 leading-snug uppercase break-words">-</h2>
+                        <p id="ej-kpi6-sucursal" class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 mt-1">Sucursal: -</p>
+                    </div>
+                    <p id="ej-kpi6-detail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 tabular-nums">Cruce Seg. Desg.: 0.0% | Cump (Meta 70%): 0.0%</p>
+                </article>
+            </section>
+
+            <!-- #5 TABLA POR ASISTENTE: Detalle Ejecutivos -->
             <section id="section-detalle-ej" class="space-y-2">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                     <div class="flex items-center gap-2 flex-wrap">
                         <h2 class="text-sm sm:text-base font-bold text-[#0b2545] dark:text-white">
-                            Dejalle Ejecutivos
+                            Detalle Ejecutivos
                         </h2>
                         <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                            Haz clic en una fila para destacarla
+                            Haz clic en un encabezado para ordenar • Metas: Seg. Ces. 45% | Seg. Desg. 70%
                         </span>
                     </div>
                     <button id="btn-export-ej-png" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-semibold bg-[#0b2545] hover:bg-[#133863] text-white transition self-start sm:self-auto">
@@ -844,14 +878,56 @@
                         <table class="dash-table w-full border-collapse">
                             <thead>
                                 <tr class="bg-[#0b2545] text-white text-xs font-semibold">
-                                    <th class="py-2.5 px-3 text-center">Nombre</th>
-                                    <th class="py-2.5 px-3 text-center">Sucursal</th>
-                                    <th class="py-2.5 px-3 text-center">Seg. Vida</th>
-                                    <th class="py-2.5 px-3 text-center">Seg. Salud FA</th>
-                                    <th class="py-2.5 px-3 text-center">Seg. Vida Bonificacin</th>
-                                    <th class="py-2.5 px-3 text-center">Seg. EGRA</th>
-                                    <th class="py-2.5 px-3 text-center">Cruce Seg. Desg.</th>
-                                    <th class="py-2.5 px-3 text-center">Cruce Seg. Ces.</th>
+                                    <th class="py-2.5 px-2.5 text-center">
+                                        <button type="button" data-sort-key="nombre" data-sort-type="text" class="sort-btn ej-sort-btn">
+                                            <span>Nombre</span><span id="sort-ind-nombre" class="text-[10px] opacity-75">↕</span>
+                                        </button>
+                                    </th>
+                                    <th class="py-2.5 px-2.5 text-center">
+                                        <button type="button" data-sort-key="sucursal" data-sort-type="text" class="sort-btn ej-sort-btn">
+                                            <span>Sucursal</span><span id="sort-ind-sucursal" class="text-[10px] opacity-75">↕</span>
+                                        </button>
+                                    </th>
+                                    <th class="py-2.5 px-2.5 text-center">
+                                        <button type="button" data-sort-key="segVida" data-sort-type="number" class="sort-btn ej-sort-btn">
+                                            <span>Seg. Vida</span><span id="sort-ind-segVida" class="text-[10px] opacity-75">↕</span>
+                                        </button>
+                                    </th>
+                                    <th class="py-2.5 px-2.5 text-center">
+                                        <button type="button" data-sort-key="segSaludFa" data-sort-type="number" class="sort-btn ej-sort-btn">
+                                            <span>Seg. Salud FA</span><span id="sort-ind-segSaludFa" class="text-[10px] opacity-75">↕</span>
+                                        </button>
+                                    </th>
+                                    <th class="py-2.5 px-2.5 text-center">
+                                        <button type="button" data-sort-key="segVidaBonif" data-sort-type="number" class="sort-btn ej-sort-btn">
+                                            <span>Seg. Vida Bonificacin</span><span id="sort-ind-segVidaBonif" class="text-[10px] opacity-75">↕</span>
+                                        </button>
+                                    </th>
+                                    <th class="py-2.5 px-2.5 text-center">
+                                        <button type="button" data-sort-key="segEgra" data-sort-type="number" class="sort-btn ej-sort-btn">
+                                            <span>Seg. EGRA</span><span id="sort-ind-segEgra" class="text-[10px] opacity-75">↕</span>
+                                        </button>
+                                    </th>
+                                    <th class="py-2.5 px-2.5 text-center">
+                                        <button type="button" data-sort-key="cruceSegDesg" data-sort-type="number" class="sort-btn ej-sort-btn">
+                                            <span>Cruce Seg. Desg.</span><span id="sort-ind-cruceSegDesg" class="text-[10px] opacity-75">↕</span>
+                                        </button>
+                                    </th>
+                                    <th class="py-2.5 px-2.5 text-center">
+                                        <button type="button" data-sort-key="cumpSegDesg" data-sort-type="number" class="sort-btn ej-sort-btn">
+                                            <span>% Cump. Desg. (70%)</span><span id="sort-ind-cumpSegDesg" class="text-[10px] opacity-75">↕</span>
+                                        </button>
+                                    </th>
+                                    <th class="py-2.5 px-2.5 text-center">
+                                        <button type="button" data-sort-key="cruceSegCes" data-sort-type="number" class="sort-btn ej-sort-btn">
+                                            <span>Cruce Seg. Ces.</span><span id="sort-ind-cruceSegCes" class="text-[10px] opacity-75">↕</span>
+                                        </button>
+                                    </th>
+                                    <th class="py-2.5 px-2.5 text-center">
+                                        <button type="button" data-sort-key="cumpSegCes" data-sort-type="number" class="sort-btn ej-sort-btn">
+                                            <span>% Cump. Ces. (45%)</span><span id="sort-ind-cumpSegCes" class="text-[10px] opacity-75">↕</span>
+                                        </button>
+                                    </th>
                                 </tr>
                             </thead>
                             <tbody id="ej-table-tbody" class="text-xs"></tbody>
@@ -1041,6 +1117,7 @@
             // Pestaña 3: Detalle Ejecutivos (Detalle Ejec CCSS)
             ejecRows: [],
             ejecFilters: { zona: 'ALL', sucursal: 'ALL', cargos: [] },
+            ejecSort: { key: null, dir: 'desc', type: 'number' },
             selectedEjecKey: null
         };
 
@@ -2335,6 +2412,9 @@
         /* =========================================================================
            3. RENDER PESTAÑA "Detalle Ejecutivos" (Detalle Ejec CCSS)
            ========================================================================= */
+        const META_CRUCE_CES = 45;
+        const META_CRUCE_DESG = 70;
+
         function aggregateEjecutivosByNombre(rows) {
             const map = new Map();
             for (const r of rows) {
@@ -2370,12 +2450,57 @@
             return Array.from(map.values()).map(v => {
                 const cruceSegDesg = v.trxDesg > 0 ? (v.segDesg / v.trxDesg) * 100 : 0;
                 const cruceSegCes = v.trxCes > 0 ? (v.segCes / v.trxCes) * 100 : 0;
+                const cumpSegDesg = META_CRUCE_DESG > 0 ? (cruceSegDesg / META_CRUCE_DESG) * 100 : 0;
+                const cumpSegCes = META_CRUCE_CES > 0 ? (cruceSegCes / META_CRUCE_CES) * 100 : 0;
                 return {
                     ...v,
                     cargoLabel: Array.from(v.cargos).join(', '),
                     cruceSegDesg,
-                    cruceSegCes
+                    cruceSegCes,
+                    cumpSegDesg,
+                    cumpSegCes
                 };
+            });
+        }
+
+        function sortEjecutivosList(list) {
+            const { key, dir, type } = AppState.ejecSort || {};
+            if (!key) {
+                return [...list].sort((a, b) =>
+                    (b.segVida + b.segSaludFa + b.segVidaBonif + b.segEgra) -
+                    (a.segVida + a.segSaludFa + a.segVidaBonif + a.segEgra)
+                );
+            }
+            const factor = dir === 'asc' ? 1 : -1;
+            return [...list].sort((a, b) => {
+                if (type === 'text') {
+                    return String(a[key] || '').localeCompare(String(b[key] || ''), 'es') * factor;
+                }
+                const valA = Number(a[key]) || 0;
+                const valB = Number(b[key]) || 0;
+                if (valA === valB) {
+                    return String(a.nombre || '').localeCompare(String(b.nombre || ''), 'es');
+                }
+                return (valA - valB) * factor;
+            });
+        }
+
+        function updateEjecSortIndicators() {
+            const keys = [
+                'nombre', 'sucursal', 'segVida', 'segSaludFa', 'segVidaBonif',
+                'segEgra', 'cruceSegDesg', 'cumpSegDesg', 'cruceSegCes', 'cumpSegCes'
+            ];
+            const { key, dir } = AppState.ejecSort || {};
+            keys.forEach(k => {
+                const el = document.getElementById(`sort-ind-${k}`);
+                if (!el) return;
+                if (k === key) {
+                    el.textContent = dir === 'asc' ? '▲' : '▼';
+                    el.className = 'text-[10px] text-emerald-300 font-extrabold opacity-100';
+                } else {
+                    el.textContent = '↕';
+                    el.className = 'text-[10px] opacity-75';
+                }
             });
         }
 
@@ -2450,6 +2575,7 @@
 
         function renderEjecutivosTab() {
             renderPeriodAcrossAllTabs();
+            updateEjecSortIndicators();
             const { zona, sucursal, cargos } = AppState.ejecFilters;
             const cargoSet = new Set(cargos || []);
 
@@ -2459,10 +2585,8 @@
                 (cargoSet.size === 0 || cargoSet.has(r.cargo))
             );
 
-            const list = aggregateEjecutivosByNombre(filteredRaw).sort((a, b) =>
-                (b.segVida + b.segSaludFa + b.segVidaBonif + b.segEgra) -
-                (a.segVida + a.segSaludFa + a.segVidaBonif + a.segEgra)
-            );
+            const aggregated = aggregateEjecutivosByNombre(filteredRaw);
+            const list = sortEjecutivosList(aggregated);
 
             if (AppState.selectedEjecKey && !list.some(v => v.key === AppState.selectedEjecKey)) {
                 AppState.selectedEjecKey = null;
@@ -2481,10 +2605,12 @@
             const totSegDesg = list.reduce((s, v) => s + v.segDesg, 0);
             const totTrxDesg = list.reduce((s, v) => s + v.trxDesg, 0);
             const cruceDesgTr = totTrxDesg > 0 ? (totSegDesg / totTrxDesg) * 100 : 0;
+            const totCumpDesg = META_CRUCE_DESG > 0 ? (cruceDesgTr / META_CRUCE_DESG) * 100 : 0;
 
             const totSegCes = list.reduce((s, v) => s + v.segCes, 0);
             const totTrxCes = list.reduce((s, v) => s + v.trxCes, 0);
             const cruceCesTr = totTrxCes > 0 ? (totSegCes / totTrxCes) * 100 : 0;
+            const totCumpCes = META_CRUCE_CES > 0 ? (cruceCesTr / META_CRUCE_CES) * 100 : 0;
 
             document.getElementById('ej-hdr-vida').textContent = formatInt(totVida);
             document.getElementById('ej-hdr-fa').textContent = formatInt(totFa);
@@ -2499,7 +2625,15 @@
                     document.getElementById(`${p}-sucursal`).textContent = 'Sucursal: -';
                     document.getElementById(`${p}-detail`).textContent = '0 | Part: 0.0%';
                 });
-                document.getElementById('ej-table-tbody').innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400">No hay registros de ejecutivos para los filtros seleccionados.</td></tr>`;
+                document.getElementById('ej-kpi5-nombre').textContent = 'Sin datos';
+                document.getElementById('ej-kpi5-sucursal').textContent = 'Sucursal: -';
+                document.getElementById('ej-kpi5-detail').textContent = 'Cruce Seg. Ces.: 0.0% | Cump (Meta 45%): 0.0%';
+
+                document.getElementById('ej-kpi6-nombre').textContent = 'Sin datos';
+                document.getElementById('ej-kpi6-sucursal').textContent = 'Sucursal: -';
+                document.getElementById('ej-kpi6-detail').textContent = 'Cruce Seg. Desg.: 0.0% | Cump (Meta 70%): 0.0%';
+
+                document.getElementById('ej-table-tbody').innerHTML = `<tr><td colspan="10" class="py-8 text-center text-slate-400">No hay registros de ejecutivos para los filtros seleccionados.</td></tr>`;
                 document.getElementById('ej-table-tfoot').innerHTML = '';
                 return;
             }
@@ -2528,11 +2662,29 @@
             document.getElementById('ej-kpi4-sucursal').textContent = `Sucursal: ${k4.sucursal}`;
             document.getElementById('ej-kpi4-detail').textContent = `Seg. EGRA: ${formatInt(k4.segEgra)} | Part: ${formatPct(k4Pct)}`;
 
+            // Fila 2 KPIs: Mejor Cruce Cesantía y Mejor Cruce Desgravamen
+            const k5 = [...list].sort((a, b) => b.cruceSegCes - a.cruceSegCes)[0];
+            document.getElementById('ej-kpi5-nombre').textContent = k5.nombre;
+            document.getElementById('ej-kpi5-sucursal').textContent = `Sucursal: ${k5.sucursal}`;
+            document.getElementById('ej-kpi5-detail').textContent = `Cruce Seg. Ces.: ${formatPct(k5.cruceSegCes)} | Cump (Meta 45%): ${formatPct(k5.cumpSegCes)}`;
+
+            const k6 = [...list].sort((a, b) => b.cruceSegDesg - a.cruceSegDesg)[0];
+            document.getElementById('ej-kpi6-nombre').textContent = k6.nombre;
+            document.getElementById('ej-kpi6-sucursal').textContent = `Sucursal: ${k6.sucursal}`;
+            document.getElementById('ej-kpi6-detail').textContent = `Cruce Seg. Desg.: ${formatPct(k6.cruceSegDesg)} | Cump (Meta 70%): ${formatPct(k6.cumpSegDesg)}`;
+
             document.getElementById('ej-table-tbody').innerHTML = list.map(v => {
                 const isSelected = AppState.selectedEjecKey === v.key;
                 const rowClass = isSelected
                     ? 'bg-blue-100/90 dark:bg-blue-900/50 ring-2 ring-inset ring-blue-600 cursor-pointer transition-colors'
                     : 'hover:bg-blue-50/40 dark:hover:bg-slate-800/70 cursor-pointer transition-colors';
+                const cumpDesgColor = v.cumpSegDesg >= 100
+                    ? 'text-emerald-700 dark:text-emerald-400 font-extrabold'
+                    : 'text-slate-800 dark:text-slate-200 font-semibold';
+                const cumpCesColor = v.cumpSegCes >= 100
+                    ? 'text-emerald-700 dark:text-emerald-400 font-extrabold'
+                    : 'text-slate-800 dark:text-slate-200 font-semibold';
+
                 return `
                     <tr data-ej-key="${v.key.replace(/"/g, '&quot;')}" class="ej-data-row ${rowClass}">
                         <td class="py-3 px-3 text-center font-bold text-slate-900 dark:text-white">${v.nombre}</td>
@@ -2542,7 +2694,9 @@
                         <td class="py-3 px-3 text-center font-bold text-amber-700 dark:text-amber-400 tabular-nums">${formatInt(v.segVidaBonif)}</td>
                         <td class="py-3 px-3 text-center font-bold text-indigo-700 dark:text-indigo-400 tabular-nums">${formatInt(v.segEgra)}</td>
                         <td class="py-3 px-3 text-center font-bold text-sky-700 dark:text-sky-400 tabular-nums">${formatPct(v.cruceSegDesg)}</td>
+                        <td class="py-3 px-3 text-center tabular-nums ${cumpDesgColor}">${formatPct(v.cumpSegDesg)}</td>
                         <td class="py-3 px-3 text-center font-bold text-amber-700 dark:text-amber-400 tabular-nums">${formatPct(v.cruceSegCes)}</td>
+                        <td class="py-3 px-3 text-center tabular-nums ${cumpCesColor}">${formatPct(v.cumpSegCes)}</td>
                     </tr>
                 `;
             }).join('');
@@ -2556,7 +2710,9 @@
                     <td class="py-3.5 px-3 text-center tabular-nums">${formatInt(totBonif)}</td>
                     <td class="py-3.5 px-3 text-center tabular-nums">${formatInt(totEgra)}</td>
                     <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(cruceDesgTr)}</td>
+                    <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(totCumpDesg)}</td>
                     <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(cruceCesTr)}</td>
+                    <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(totCumpCes)}</td>
                 </tr>
             `;
 
@@ -2739,8 +2895,25 @@
 
             document.getElementById('ej-btn-clear-filter').addEventListener('click', () => {
                 AppState.ejecFilters = { zona: 'ALL', sucursal: 'ALL', cargos: [] };
+                AppState.ejecSort = { key: null, dir: 'desc', type: 'number' };
                 populateEjecFilters();
                 renderEjecutivosTab();
+            });
+
+            // Ordenamiento de columnas en tabla Detalle Ejecutivos
+            document.querySelectorAll('.ej-sort-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const sortKey = btn.dataset.sortKey;
+                    const sortType = btn.dataset.sortType || 'number';
+                    if (AppState.ejecSort.key === sortKey) {
+                        AppState.ejecSort.dir = AppState.ejecSort.dir === 'desc' ? 'asc' : 'desc';
+                    } else {
+                        AppState.ejecSort.key = sortKey;
+                        AppState.ejecSort.type = sortType;
+                        AppState.ejecSort.dir = sortType === 'text' ? 'asc' : 'desc';
+                    }
+                    renderEjecutivosTab();
+                });
             });
 
             // Exportaciones PNG
@@ -2749,7 +2922,7 @@
             document.getElementById('btn-export-cm-suc-png').addEventListener('click', () => exportSectionAsPNG('section-cm-sucursal', 'Detalle_Seguros_Sucursal'));
             document.getElementById('btn-export-vs-zonas-png').addEventListener('click', () => exportSectionAsPNG('section-vs-zonas', 'Detalle_VA_SALUD_Zonas'));
             document.getElementById('btn-export-vs-suc-png').addEventListener('click', () => exportSectionAsPNG('section-vs-sucursal', 'Detalle_VA_SALUD_Sucursal'));
-            document.getElementById('btn-export-ej-png').addEventListener('click', () => exportSectionAsPNG('section-detalle-ej', 'Dejalle_Ejecutivos'));
+            document.getElementById('btn-export-ej-png').addEventListener('click', () => exportSectionAsPNG('section-detalle-ej', 'Detalle_Ejecutivos'));
 
             // Modo claro / oscuro
             const themeBtn = document.getElementById('btn-theme-toggle');

@@ -865,7 +865,7 @@
                             Detalle Ejecutivos
                         </h2>
                         <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                            Haz clic en un encabezado para ordenar • Metas: Seg. Ces. 45% | Seg. Desg. 70%
+                            Haz clic en un ejecutivo para ver su análisis de brecha • Ordena haciendo clic en los encabezados
                         </span>
                     </div>
                     <button id="btn-export-ej-png" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-semibold bg-[#0b2545] hover:bg-[#133863] text-white transition self-start sm:self-auto">
@@ -934,6 +934,27 @@
                             <tfoot id="ej-table-tfoot" class="bg-slate-50 dark:bg-slate-800/70 border-t-2 border-slate-300 dark:border-slate-700 font-bold text-xs text-slate-900 dark:text-white"></tfoot>
                         </table>
                     </div>
+                </div>
+            </section>
+
+            <!-- MENSAJE EJECUTIVO AUTOMÁTICO: Lectura Ejecutiva por Ejecutivo -->
+            <section id="section-ej-lectura-ejecutiva" class="bg-white dark:bg-slate-900 rounded-lg p-4 sm:p-5 border-2 border-slate-300 dark:border-slate-700 border-l-4 border-l-[#0b2545] dark:border-l-blue-500 shadow-sm space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-2.5">
+                    <div>
+                        <h2 class="text-sm sm:text-base font-extrabold text-[#0b2545] dark:text-white">
+                            Lectura Ejecutiva • Brecha de Cumplimiento (100%)
+                        </h2>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                            Metas objetivo para el 100% de cumplimiento: Cruce Seg. Cesantía (45%) • Cruce Seg. Desgravamen (70%)
+                        </p>
+                    </div>
+                    <span id="ej-lectura-target-badge" class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold bg-blue-50 text-[#0b2545] dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+                        Vista General
+                    </span>
+                </div>
+
+                <div id="ej-lectura-ejecutiva-content" class="space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                    <p class="text-slate-400">Cargando análisis ejecutivo...</p>
                 </div>
             </section>
         </main>
@@ -1054,7 +1075,7 @@
                 .trim()
                 .toLowerCase()
                 .normalize('NFD')
-                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[̀-ͯ]/g, '')
                 .replace(/\s+/g, ' ');
         }
 
@@ -1133,6 +1154,15 @@
             const num = Number(value);
             if (!Number.isFinite(num)) return '0.0%';
             return `${num.toFixed(1)}%`;
+        }
+
+        function formatNombreTitleCase(name) {
+            return String(name || '')
+                .trim()
+                .toLowerCase()
+                .split(/\s+/)
+                .map(w => w ? w.charAt(0).toUpperCase() + w.slice(1) : '')
+                .join(' ');
         }
 
         function parseNumberFlexible(val) {
@@ -2452,15 +2482,143 @@
                 const cruceSegCes = v.trxCes > 0 ? (v.segCes / v.trxCes) * 100 : 0;
                 const cumpSegDesg = META_CRUCE_DESG > 0 ? (cruceSegDesg / META_CRUCE_DESG) * 100 : 0;
                 const cumpSegCes = META_CRUCE_CES > 0 ? (cruceSegCes / META_CRUCE_CES) * 100 : 0;
+
+                // Cálculo exacto de trx con seguro faltantes para lograr 100% de cumplimiento (meta):
+                // Al sumar k tarjetas/seguros (k >= 1), se suman +k seguros y +k transacciones:
+                // (seg + k) / (trx + k) >= metaRate  =>  k >= (metaRate * trx - seg) / (1 - metaRate)
+                const metaRateCes = META_CRUCE_CES / 100;
+                const faltantesCes = cumpSegCes >= 100
+                    ? 0
+                    : Math.max(1, Math.ceil((metaRateCes * v.trxCes - v.segCes) / (1 - metaRateCes)));
+
+                const metaRateDesg = META_CRUCE_DESG / 100;
+                const faltantesDesg = cumpSegDesg >= 100
+                    ? 0
+                    : Math.max(1, Math.ceil((metaRateDesg * v.trxDesg - v.segDesg) / (1 - metaRateDesg)));
+
+                const nuevaTrxCes = v.trxCes + faltantesCes;
+                const nuevoSegCes = v.segCes + faltantesCes;
+                const nuevoCruceCes = nuevaTrxCes > 0 ? (nuevoSegCes / nuevaTrxCes) * 100 : 0;
+                const nuevoCumpCes = META_CRUCE_CES > 0 ? (nuevoCruceCes / META_CRUCE_CES) * 100 : 0;
+
+                const nuevaTrxDesg = v.trxDesg + faltantesDesg;
+                const nuevoSegDesg = v.segDesg + faltantesDesg;
+                const nuevoCruceDesg = nuevaTrxDesg > 0 ? (nuevoSegDesg / nuevaTrxDesg) * 100 : 0;
+                const nuevoCumpDesg = META_CRUCE_DESG > 0 ? (nuevoCruceDesg / META_CRUCE_DESG) * 100 : 0;
+
                 return {
                     ...v,
                     cargoLabel: Array.from(v.cargos).join(', '),
                     cruceSegDesg,
                     cruceSegCes,
                     cumpSegDesg,
-                    cumpSegCes
+                    cumpSegCes,
+                    faltantesCes,
+                    faltantesDesg,
+                    nuevaTrxCes,
+                    nuevoSegCes,
+                    nuevoCruceCes,
+                    nuevoCumpCes,
+                    nuevaTrxDesg,
+                    nuevoSegDesg,
+                    nuevoCruceDesg,
+                    nuevoCumpDesg
                 };
             });
+        }
+
+        function buildLecturaEjecutivaForEjecutivo(ejObj) {
+            if (!ejObj) return '';
+            const nombreDisplay = formatNombreTitleCase(ejObj.nombre);
+            const faltCes = ejObj.faltantesCes;
+            const faltDesg = ejObj.faltantesDesg;
+
+            const cesPlural = faltCes === 1 ? 'tarjeta' : 'tarjetas';
+            const desgPlural = faltDesg === 1 ? 'tarjeta' : 'tarjetas';
+
+            let resumenConsolidado = '';
+            if (faltCes === 0 && faltDesg === 0) {
+                resumenConsolidado = `<strong>"${nombreDisplay}</strong> ya cumple al 100% o más tanto en <strong>cruce seg. Ces. (${formatPct(ejObj.cumpSegCes)})</strong> como en <strong>cruce seg. Desg. (${formatPct(ejObj.cumpSegDesg)})</strong>."`;
+            } else if (faltCes > 0 && faltDesg > 0) {
+                resumenConsolidado = `<strong>"${nombreDisplay}</strong> necesita realizar <strong>${formatInt(faltCes)} ${cesPlural}</strong> (sumando +${formatInt(faltCes)} trx., total ${formatInt(ejObj.nuevaTrxCes)} trx.) para llegar al 100% en cruce seg. Ces. y <strong>${formatInt(faltDesg)} ${desgPlural}</strong> (sumando +${formatInt(faltDesg)} trx., total ${formatInt(ejObj.nuevaTrxDesg)} trx.) para llegar al 100% en cruce seg. desg."`;
+            } else if (faltCes > 0) {
+                resumenConsolidado = `<strong>"${nombreDisplay}</strong> necesita realizar <strong>${formatInt(faltCes)} ${cesPlural}</strong> (sumando +${formatInt(faltCes)} trx., total ${formatInt(ejObj.nuevaTrxCes)} trx.) para llegar al 100% en cruce seg. Ces. (ya cumple al ${formatPct(ejObj.cumpSegDesg)} en cruce seg. desg.)."`;
+            } else {
+                resumenConsolidado = `<strong>"${nombreDisplay}</strong> necesita realizar <strong>${formatInt(faltDesg)} ${desgPlural}</strong> (sumando +${formatInt(faltDesg)} trx., total ${formatInt(ejObj.nuevaTrxDesg)} trx.) para llegar al 100% en cruce seg. desg. (ya cumple al ${formatPct(ejObj.cumpSegCes)} en cruce seg. Ces.)."`;
+            }
+
+            const bloqueCesantia = faltCes === 0
+                ? `<div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                            Cruce Seg. Cesantía (Meta 45%)
+                        </span>
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 tabular-nums">
+                            Cump: ${formatPct(ejObj.cumpSegCes)} • Meta Lograda
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-700 dark:text-slate-200">
+                        <strong>${nombreDisplay}</strong> ya alcanzó el 100% de cumplimiento en <strong>Cruce Seg. Ces.</strong> con un cruce actual de <strong>${formatPct(ejObj.cruceSegCes)}</strong> (${formatInt(ejObj.segCes)} seg. / ${formatInt(ejObj.trxCes)} trx.).
+                    </p>
+                </div>`
+                : `<div class="p-3 rounded-lg bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/80">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-400">
+                            Cruce Seg. Cesantía (Meta 45%)
+                        </span>
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-900/60 text-amber-900 dark:text-amber-300 tabular-nums">
+                            Cump actual: ${formatPct(ejObj.cumpSegCes)} • +${formatInt(faltCes)} seg. / +${formatInt(faltCes)} trx.
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-800 dark:text-slate-100">
+                        <strong>${nombreDisplay}</strong> debe realizar <strong>${formatInt(faltCes)} ${cesPlural} con seguro de cesantía</strong> (sumando +${formatInt(faltCes)} seg. y +${formatInt(faltCes)} trx., pasando de ${formatInt(ejObj.segCes)}/${formatInt(ejObj.trxCes)} a <strong>${formatInt(ejObj.nuevoSegCes)}/${formatInt(ejObj.nuevaTrxCes)} trx.</strong>) para alcanzar el <strong>100% de cumplimiento</strong> (cruce proyectado: <strong>${formatPct(ejObj.nuevoCruceCes)}</strong> | cump. proyectado: <strong>${formatPct(ejObj.nuevoCumpCes)}</strong>).
+                    </p>
+                </div>`;
+
+            const bloqueDesgravamen = faltDesg === 0
+                ? `<div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                            Cruce Seg. Desgravamen (Meta 70%)
+                        </span>
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 tabular-nums">
+                            Cump: ${formatPct(ejObj.cumpSegDesg)} • Meta Lograda
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-700 dark:text-slate-200">
+                        <strong>${nombreDisplay}</strong> ya alcanzó el 100% de cumplimiento en <strong>Cruce Seg. Desg.</strong> con un cruce actual de <strong>${formatPct(ejObj.cruceSegDesg)}</strong> (${formatInt(ejObj.segDesg)} seg. / ${formatInt(ejObj.trxDesg)} trx.).
+                    </p>
+                </div>`
+                : `<div class="p-3 rounded-lg bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/80">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-800 dark:text-sky-400">
+                            Cruce Seg. Desgravamen (Meta 70%)
+                        </span>
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-sky-100 dark:bg-sky-900/60 text-sky-900 dark:text-sky-300 tabular-nums">
+                            Cump actual: ${formatPct(ejObj.cumpSegDesg)} • +${formatInt(faltDesg)} seg. / +${formatInt(faltDesg)} trx.
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-800 dark:text-slate-100">
+                        <strong>${nombreDisplay}</strong> debe realizar <strong>${formatInt(faltDesg)} ${desgPlural} con seguro de desgravamen</strong> (sumando +${formatInt(faltDesg)} seg. y +${formatInt(faltDesg)} trx., pasando de ${formatInt(ejObj.segDesg)}/${formatInt(ejObj.trxDesg)} a <strong>${formatInt(ejObj.nuevoSegDesg)}/${formatInt(ejObj.nuevaTrxDesg)} trx.</strong>) para alcanzar el <strong>100% de cumplimiento</strong> (cruce proyectado: <strong>${formatPct(ejObj.nuevoCruceDesg)}</strong> | cump. proyectado: <strong>${formatPct(ejObj.nuevoCumpDesg)}</strong>).
+                    </p>
+                </div>`;
+
+            return `
+                <div class="p-3.5 sm:p-4 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <p class="text-xs sm:text-sm text-slate-900 dark:text-white">
+                            ${resumenConsolidado}
+                        </p>
+                        <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                            Sucursal: ${ejObj.sucursal}
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1">
+                        ${bloqueCesantia}
+                        ${bloqueDesgravamen}
+                    </div>
+                </div>
+            `;
         }
 
         function sortEjecutivosList(list) {
@@ -2619,6 +2777,9 @@
             document.getElementById('ej-hdr-desg-tr').textContent = formatPct(cruceDesgTr);
             document.getElementById('ej-hdr-ces-tr').textContent = formatPct(cruceCesTr);
 
+            const ejLecturaContainer = document.getElementById('ej-lectura-ejecutiva-content');
+            const ejTargetBadge = document.getElementById('ej-lectura-target-badge');
+
             if (list.length === 0) {
                 ['ej-kpi1', 'ej-kpi2', 'ej-kpi3', 'ej-kpi4'].forEach(p => {
                     document.getElementById(`${p}-nombre`).textContent = 'Sin datos';
@@ -2635,6 +2796,11 @@
 
                 document.getElementById('ej-table-tbody').innerHTML = `<tr><td colspan="10" class="py-8 text-center text-slate-400">No hay registros de ejecutivos para los filtros seleccionados.</td></tr>`;
                 document.getElementById('ej-table-tfoot').innerHTML = '';
+
+                if (ejTargetBadge) ejTargetBadge.textContent = 'Sin datos';
+                if (ejLecturaContainer) {
+                    ejLecturaContainer.innerHTML = `<p class="text-slate-400">No hay ejecutivos disponibles para generar el mensaje ejecutivo.</p>`;
+                }
                 return;
             }
 
@@ -2723,6 +2889,25 @@
                     renderEjecutivosTab();
                 });
             });
+
+            // Renderizado del mensaje ejecutivo dinámico según selección en tabla "Detalle Ejecutivos"
+            if (ejLecturaContainer && ejTargetBadge) {
+                if (AppState.selectedEjecKey) {
+                    const selectedEjObj = list.find(v => v.key === AppState.selectedEjecKey);
+                    ejTargetBadge.textContent = `Ejecutivo Seleccionado: ${formatNombreTitleCase(selectedEjObj.nombre)}`;
+                    ejLecturaContainer.innerHTML = buildLecturaEjecutivaForEjecutivo(selectedEjObj);
+                } else {
+                    const contextLabel = sucursal !== 'ALL'
+                        ? `Sucursal ${sucursal} • Selecciona un ejecutivo`
+                        : (zona !== 'ALL' ? `Zona ${zona} • Selecciona un ejecutivo` : 'Ejecutivos bajo meta • Selecciona una fila');
+                    ejTargetBadge.textContent = contextLabel;
+                    const underMeta = [...list]
+                        .filter(v => v.cumpSegCes < 100 || v.cumpSegDesg < 100)
+                        .sort((a, b) => (a.cumpSegCes + a.cumpSegDesg) - (b.cumpSegCes + b.cumpSegDesg));
+                    const displayList = (underMeta.length > 0 ? underMeta : list).slice(0, 10);
+                    ejLecturaContainer.innerHTML = displayList.map(v => buildLecturaEjecutivaForEjecutivo(v)).join('');
+                }
+            }
         }
 
         /* =========================================================================
@@ -2865,12 +3050,14 @@
                 AppState.ejecFilters.zona = e.target.value;
                 AppState.ejecFilters.sucursal = 'ALL';
                 AppState.ejecFilters.cargos = [];
+                AppState.selectedEjecKey = null;
                 populateEjecFilters();
                 renderEjecutivosTab();
             });
             document.getElementById('ej-filter-sucursal').addEventListener('change', (e) => {
                 AppState.ejecFilters.sucursal = e.target.value;
                 AppState.ejecFilters.cargos = [];
+                AppState.selectedEjecKey = null;
                 populateEjecFilters();
                 renderEjecutivosTab();
             });
@@ -2896,6 +3083,7 @@
             document.getElementById('ej-btn-clear-filter').addEventListener('click', () => {
                 AppState.ejecFilters = { zona: 'ALL', sucursal: 'ALL', cargos: [] };
                 AppState.ejecSort = { key: null, dir: 'desc', type: 'number' };
+                AppState.selectedEjecKey = null;
                 populateEjecFilters();
                 renderEjecutivosTab();
             });

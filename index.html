@@ -688,7 +688,7 @@
                                     -
                                 </span>
                                 <span id="ej-header-zona-sucursal" class="text-xs sm:text-sm text-blue-100/85 font-medium">
-                                    Zona: TODAS | Sucursal: TODAS
+                                    Zona: TODAS | Sucursal: TODAS | Cargo: TODOS
                                 </span>
                             </div>
                         </div>
@@ -738,9 +738,9 @@
                 </div>
             </section>
 
-            <!-- Filtros Zona y Sucursal -->
+            <!-- Filtros Zona, Sucursal y Por Cargo (Multiselección) -->
             <section class="bg-white dark:bg-slate-900 rounded-lg p-3.5 sm:p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
                     <div>
                         <label for="ej-filter-zona" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">ZONA</label>
                         <select id="ej-filter-zona" class="w-full min-h-[42px] rounded-md border-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-medium text-xs sm:text-sm px-3 py-2 leading-normal focus:outline-none focus:ring-2 focus:ring-[#0b2545]">
@@ -755,6 +755,19 @@
                         </select>
                     </div>
 
+                    <div id="ej-cargo-multiselect-wrapper" class="relative">
+                        <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">POR CARGO</label>
+                        <button id="ej-cargo-dropdown-btn" type="button" aria-expanded="false" class="w-full min-h-[42px] rounded-md border-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-medium text-xs sm:text-sm px-3 py-2 flex items-center justify-between gap-2 focus:outline-none focus:ring-2 focus:ring-[#0b2545]">
+                            <span id="ej-cargo-dropdown-label" class="truncate text-left">Todos los Cargos</span>
+                            <svg class="w-4 h-4 shrink-0 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div id="ej-cargo-dropdown-menu" class="hidden absolute left-0 right-0 mt-1.5 z-30 bg-white dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-700 rounded-lg shadow-lg max-h-60 overflow-y-auto p-2 space-y-1">
+                            <div id="ej-cargo-options-list" class="space-y-1"></div>
+                        </div>
+                    </div>
+
                     <div>
                         <button id="ej-btn-clear-filter" type="button" class="w-full min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-md bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm px-3 py-2 border border-slate-300 dark:border-slate-700 transition">
                             <span>Limpiar Filtros</span>
@@ -763,7 +776,7 @@
                 </div>
             </section>
 
-            <!-- 4 Tarjetas KPI (Afectadas por Zona y Sucursal) -->
+            <!-- 4 Tarjetas KPI (Afectadas por Zona, Sucursal y Por Cargo) -->
             <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 items-stretch">
                 <article class="bg-white dark:bg-slate-900 rounded-lg p-3.5 border-2 border-slate-300 dark:border-slate-700 border-t-4 border-t-emerald-600 shadow-sm flex flex-col justify-between min-w-0">
                     <div>
@@ -810,12 +823,17 @@
                 </article>
             </section>
 
-            <!-- #5 TABLA POR ASISTENTE: Detalle Asistente Comercial -->
+            <!-- #5 TABLA POR ASISTENTE: Dejalle Ejecutivos -->
             <section id="section-detalle-ej" class="space-y-2">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                    <h2 class="text-sm sm:text-base font-bold text-[#0b2545] dark:text-white">
-                        Detalle Asistente Comercial
-                    </h2>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h2 class="text-sm sm:text-base font-bold text-[#0b2545] dark:text-white">
+                            Dejalle Ejecutivos
+                        </h2>
+                        <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                            Haz clic en una fila para destacarla
+                        </span>
+                    </div>
                     <button id="btn-export-ej-png" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-semibold bg-[#0b2545] hover:bg-[#133863] text-white transition self-start sm:self-auto">
                         <span>PNG Tabla</span>
                     </button>
@@ -832,6 +850,8 @@
                                     <th class="py-2.5 px-3 text-center">Seg. Salud FA</th>
                                     <th class="py-2.5 px-3 text-center">Seg. Vida Bonificacin</th>
                                     <th class="py-2.5 px-3 text-center">Seg. EGRA</th>
+                                    <th class="py-2.5 px-3 text-center">Cruce Seg. Desg.</th>
+                                    <th class="py-2.5 px-3 text-center">Cruce Seg. Ces.</th>
                                 </tr>
                             </thead>
                             <tbody id="ej-table-tbody" class="text-xs"></tbody>
@@ -1020,7 +1040,8 @@
 
             // Pestaña 3: Detalle Ejecutivos (Detalle Ejec CCSS)
             ejecRows: [],
-            ejecFilters: { zona: 'ALL', sucursal: 'ALL' }
+            ejecFilters: { zona: 'ALL', sucursal: 'ALL', cargos: [] },
+            selectedEjecKey: null
         };
 
         /* =========================================================================
@@ -1451,7 +1472,6 @@
             let totalPais = null;
             const sucRows = [];
 
-            // Escanear bloque E6:O13 (índices de fila 5 a 13)
             for (let r = 5; r <= Math.min(13, matrix.length - 1); r++) {
                 const row = matrix[r] || [];
                 const rawZona = String(row[4] ?? '').trim().toUpperCase();
@@ -1473,7 +1493,6 @@
                 }
             }
 
-            // Buscar inicio de tabla de sucursales (fila donde Col E == "Sucursal")
             let sucStartIdx = 16;
             for (let r = 12; r < Math.min(25, matrix.length); r++) {
                 const colE = normalizeText((matrix[r] || [])[4]);
@@ -1568,7 +1587,6 @@
                 };
             }
 
-            // Filas de resumen por Zona (filas 10 a 15, índices 9 a 14)
             for (let r = 9; r <= Math.min(15, matrix.length - 1); r++) {
                 const row = matrix[r] || [];
                 const colE = String(row[4] ?? '').trim().toUpperCase();
@@ -1580,7 +1598,6 @@
                 }
             }
 
-            // Datos de Sucursales desde la Fila 14 (índice 13+)
             const startIdx = GoogleSheetConfig.startRowAsocCredito - 1;
             for (let r = startIdx; r < matrix.length; r++) {
                 const row = matrix[r] || [];
@@ -1614,7 +1631,6 @@
             const matrix = XLSX.utils.sheet_to_json(worksheet, { header: 1, raw: true, defval: '', blankrows: true });
             if (!matrix || matrix.length === 0) return [];
 
-            // Buscar dinámicamente la fila de encabezados (contiene "Nombre" y "Sucursal")
             let headerRowIdx = -1;
             for (let r = 0; r < Math.min(15, matrix.length); r++) {
                 const normRow = (matrix[r] || []).map(c => normalizeText(c));
@@ -1624,7 +1640,6 @@
                 }
             }
 
-            // Si no se halló por ambos, intentar solo por "nombre"
             if (headerRowIdx === -1) {
                 for (let r = 0; r < Math.min(15, matrix.length); r++) {
                     const normRow = (matrix[r] || []).map(c => normalizeText(c));
@@ -1650,6 +1665,12 @@
 
             const idxZona = findCol([h => h === 'zona'], 1);
             const idxSucursal = findCol([h => h === 'sucursal'], 2);
+            const idxCargo = findCol([
+                h => h === 'cargo',
+                h => h === 'posicion',
+                h => h.includes('cargo'),
+                h => h.includes('posicion')
+            ], -1);
             const idxNombre = findCol([h => h === 'nombre'], 6);
             const idxSegVida = findCol([h => h === 'seg. vida', h => h === 'seg vida'], idxNombre + 1);
             const idxSegSaludFa = findCol([h => h === 'seg. salud fa', h => h === 'seg salud fa', h => h.includes('salud fa')], idxNombre + 3);
@@ -1681,11 +1702,14 @@
                 const upperSuc = rawSuc.replace(/\s+/g, ' ').trim().toUpperCase();
                 const rawZona = String(row[idxZona] ?? '').trim();
                 const zona = resolveZonaForSucursal(upperSuc, rawZona);
+                const rawCargo = idxCargo !== -1 ? String(row[idxCargo] ?? '').trim() : '';
+                const cargo = rawCargo ? rawCargo.replace(/\s+/g, ' ').trim().toUpperCase() : 'SIN CARGO';
 
                 items.push({
                     nombre: upperNombre,
                     sucursal: upperSuc,
                     zona,
+                    cargo,
                     segVida: parseNumberFlexible(row[idxSegVida]),
                     segSaludFa: parseNumberFlexible(row[idxSegSaludFa]),
                     segVidaBonif: parseNumberFlexible(row[idxSegVidaBonif]),
@@ -1743,6 +1767,7 @@
             AppState.vsSucRows = asocData.sucRows;
 
             AppState.ejecRows = ejecRows;
+            AppState.selectedEjecKey = null;
 
             activateDashboard(sourceLabel, isFromGoogleSheet);
             renderPeriodAcrossAllTabs();
@@ -2316,9 +2341,11 @@
                 const key = `${r.nombre}||${r.sucursal}`;
                 if (!map.has(key)) {
                     map.set(key, {
+                        key,
                         nombre: r.nombre,
                         sucursal: r.sucursal,
                         zona: r.zona,
+                        cargos: new Set(r.cargo ? [r.cargo] : []),
                         segVida: 0,
                         segSaludFa: 0,
                         segVidaBonif: 0,
@@ -2330,6 +2357,7 @@
                     });
                 }
                 const e = map.get(key);
+                if (r.cargo) e.cargos.add(r.cargo);
                 e.segVida += r.segVida;
                 e.segSaludFa += r.segSaludFa;
                 e.segVidaBonif += r.segVidaBonif;
@@ -2339,7 +2367,62 @@
                 e.segCes += r.segCes;
                 e.trxCes += r.trxCes;
             }
-            return Array.from(map.values());
+            return Array.from(map.values()).map(v => {
+                const cruceSegDesg = v.trxDesg > 0 ? (v.segDesg / v.trxDesg) * 100 : 0;
+                const cruceSegCes = v.trxCes > 0 ? (v.segCes / v.trxCes) * 100 : 0;
+                return {
+                    ...v,
+                    cargoLabel: Array.from(v.cargos).join(', '),
+                    cruceSegDesg,
+                    cruceSegCes
+                };
+            });
+        }
+
+        function updateCargoDropdownLabel() {
+            const labelEl = document.getElementById('ej-cargo-dropdown-label');
+            if (!labelEl) return;
+            const selected = AppState.ejecFilters.cargos || [];
+            if (selected.length === 0) {
+                labelEl.textContent = 'Todos los Cargos';
+            } else if (selected.length === 1) {
+                labelEl.textContent = selected[0];
+            } else {
+                labelEl.textContent = `${selected.length} cargos seleccionados`;
+            }
+        }
+
+        function renderCargoOptionsList(availableCargos) {
+            const listContainer = document.getElementById('ej-cargo-options-list');
+            if (!listContainer) return;
+
+            if (availableCargos.length === 0) {
+                listContainer.innerHTML = `<p class="px-2 py-1.5 text-xs text-slate-400">Sin cargos disponibles</p>`;
+                updateCargoDropdownLabel();
+                return;
+            }
+
+            const selectedSet = new Set(AppState.ejecFilters.cargos || []);
+            listContainer.innerHTML = availableCargos.map(cargo => {
+                const checked = selectedSet.has(cargo) ? 'checked' : '';
+                return `
+                    <label class="flex items-center gap-2 px-2.5 py-1.5 rounded hover:bg-slate-100 dark:hover:bg-slate-700/70 cursor-pointer text-xs font-medium text-slate-800 dark:text-slate-100">
+                        <input type="checkbox" value="${cargo.replace(/"/g, '&quot;')}" ${checked} class="ej-cargo-checkbox rounded border-slate-300 dark:border-slate-600 text-[#0b2545] focus:ring-[#0b2545]">
+                        <span class="truncate">${cargo}</span>
+                    </label>
+                `;
+            }).join('');
+
+            listContainer.querySelectorAll('.ej-cargo-checkbox').forEach(cb => {
+                cb.addEventListener('change', () => {
+                    const checkedVals = Array.from(listContainer.querySelectorAll('.ej-cargo-checkbox:checked')).map(i => i.value);
+                    AppState.ejecFilters.cargos = checkedVals;
+                    updateCargoDropdownLabel();
+                    renderEjecutivosTab();
+                });
+            });
+
+            updateCargoDropdownLabel();
         }
 
         function populateEjecFilters() {
@@ -2358,14 +2441,22 @@
 
             AppState.ejecFilters.zona = zonaSel.value;
             AppState.ejecFilters.sucursal = sucSel.value;
+
+            const byZonaAndSuc = byZona.filter(r => sucSel.value === 'ALL' || r.sucursal === sucSel.value);
+            const cargos = [...new Set(byZonaAndSuc.map(r => r.cargo).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
+            AppState.ejecFilters.cargos = (AppState.ejecFilters.cargos || []).filter(c => cargos.includes(c));
+            renderCargoOptionsList(cargos);
         }
 
         function renderEjecutivosTab() {
             renderPeriodAcrossAllTabs();
-            const { zona, sucursal } = AppState.ejecFilters;
+            const { zona, sucursal, cargos } = AppState.ejecFilters;
+            const cargoSet = new Set(cargos || []);
+
             const filteredRaw = AppState.ejecRows.filter(r =>
                 (zona === 'ALL' || r.zona === zona) &&
-                (sucursal === 'ALL' || r.sucursal === sucursal)
+                (sucursal === 'ALL' || r.sucursal === sucursal) &&
+                (cargoSet.size === 0 || cargoSet.has(r.cargo))
             );
 
             const list = aggregateEjecutivosByNombre(filteredRaw).sort((a, b) =>
@@ -2373,8 +2464,13 @@
                 (a.segVida + a.segSaludFa + a.segVidaBonif + a.segEgra)
             );
 
+            if (AppState.selectedEjecKey && !list.some(v => v.key === AppState.selectedEjecKey)) {
+                AppState.selectedEjecKey = null;
+            }
+
+            const cargoSummary = cargoSet.size === 0 ? 'TODOS' : Array.from(cargoSet).join(', ');
             document.getElementById('ej-header-zona-sucursal').textContent =
-                `Zona: ${zona === 'ALL' ? 'TODAS' : zona} | Sucursal: ${sucursal === 'ALL' ? 'TODAS' : sucursal}`;
+                `Zona: ${zona === 'ALL' ? 'TODAS' : zona} | Sucursal: ${sucursal === 'ALL' ? 'TODAS' : sucursal} | Cargo: ${cargoSummary}`;
             document.getElementById('ej-header-rows-count').textContent = `${formatInt(list.length)} ejecutivos`;
 
             const totVida = list.reduce((s, v) => s + v.segVida, 0);
@@ -2403,7 +2499,7 @@
                     document.getElementById(`${p}-sucursal`).textContent = 'Sucursal: -';
                     document.getElementById(`${p}-detail`).textContent = '0 | Part: 0.0%';
                 });
-                document.getElementById('ej-table-tbody').innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">No hay registros de ejecutivos para los filtros seleccionados.</td></tr>`;
+                document.getElementById('ej-table-tbody').innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400">No hay registros de ejecutivos para los filtros seleccionados.</td></tr>`;
                 document.getElementById('ej-table-tfoot').innerHTML = '';
                 return;
             }
@@ -2432,16 +2528,24 @@
             document.getElementById('ej-kpi4-sucursal').textContent = `Sucursal: ${k4.sucursal}`;
             document.getElementById('ej-kpi4-detail').textContent = `Seg. EGRA: ${formatInt(k4.segEgra)} | Part: ${formatPct(k4Pct)}`;
 
-            document.getElementById('ej-table-tbody').innerHTML = list.map(v => `
-                <tr class="hover:bg-blue-50/40 dark:hover:bg-slate-800/70 transition-colors">
-                    <td class="py-3 px-3 text-center font-bold text-slate-900 dark:text-white">${v.nombre}</td>
-                    <td class="py-3 px-3 text-center font-semibold text-slate-700 dark:text-slate-300">${v.sucursal}</td>
-                    <td class="py-3 px-3 text-center font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">${formatInt(v.segVida)}</td>
-                    <td class="py-3 px-3 text-center font-bold text-blue-700 dark:text-blue-400 tabular-nums">${formatInt(v.segSaludFa)}</td>
-                    <td class="py-3 px-3 text-center font-bold text-amber-700 dark:text-amber-400 tabular-nums">${formatInt(v.segVidaBonif)}</td>
-                    <td class="py-3 px-3 text-center font-bold text-indigo-700 dark:text-indigo-400 tabular-nums">${formatInt(v.segEgra)}</td>
-                </tr>
-            `).join('');
+            document.getElementById('ej-table-tbody').innerHTML = list.map(v => {
+                const isSelected = AppState.selectedEjecKey === v.key;
+                const rowClass = isSelected
+                    ? 'bg-blue-100/90 dark:bg-blue-900/50 ring-2 ring-inset ring-blue-600 cursor-pointer transition-colors'
+                    : 'hover:bg-blue-50/40 dark:hover:bg-slate-800/70 cursor-pointer transition-colors';
+                return `
+                    <tr data-ej-key="${v.key.replace(/"/g, '&quot;')}" class="ej-data-row ${rowClass}">
+                        <td class="py-3 px-3 text-center font-bold text-slate-900 dark:text-white">${v.nombre}</td>
+                        <td class="py-3 px-3 text-center font-semibold text-slate-700 dark:text-slate-300">${v.sucursal}</td>
+                        <td class="py-3 px-3 text-center font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">${formatInt(v.segVida)}</td>
+                        <td class="py-3 px-3 text-center font-bold text-blue-700 dark:text-blue-400 tabular-nums">${formatInt(v.segSaludFa)}</td>
+                        <td class="py-3 px-3 text-center font-bold text-amber-700 dark:text-amber-400 tabular-nums">${formatInt(v.segVidaBonif)}</td>
+                        <td class="py-3 px-3 text-center font-bold text-indigo-700 dark:text-indigo-400 tabular-nums">${formatInt(v.segEgra)}</td>
+                        <td class="py-3 px-3 text-center font-bold text-sky-700 dark:text-sky-400 tabular-nums">${formatPct(v.cruceSegDesg)}</td>
+                        <td class="py-3 px-3 text-center font-bold text-amber-700 dark:text-amber-400 tabular-nums">${formatPct(v.cruceSegCes)}</td>
+                    </tr>
+                `;
+            }).join('');
 
             document.getElementById('ej-table-tfoot').innerHTML = `
                 <tr>
@@ -2451,8 +2555,18 @@
                     <td class="py-3.5 px-3 text-center tabular-nums">${formatInt(totFa)}</td>
                     <td class="py-3.5 px-3 text-center tabular-nums">${formatInt(totBonif)}</td>
                     <td class="py-3.5 px-3 text-center tabular-nums">${formatInt(totEgra)}</td>
+                    <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(cruceDesgTr)}</td>
+                    <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(cruceCesTr)}</td>
                 </tr>
             `;
+
+            document.querySelectorAll('.ej-data-row').forEach(tr => {
+                tr.addEventListener('click', () => {
+                    const clickedKey = tr.dataset.ejKey;
+                    AppState.selectedEjecKey = (AppState.selectedEjecKey === clickedKey) ? null : clickedKey;
+                    renderEjecutivosTab();
+                });
+            });
         }
 
         /* =========================================================================
@@ -2594,15 +2708,37 @@
             document.getElementById('ej-filter-zona').addEventListener('change', (e) => {
                 AppState.ejecFilters.zona = e.target.value;
                 AppState.ejecFilters.sucursal = 'ALL';
+                AppState.ejecFilters.cargos = [];
                 populateEjecFilters();
                 renderEjecutivosTab();
             });
             document.getElementById('ej-filter-sucursal').addEventListener('change', (e) => {
                 AppState.ejecFilters.sucursal = e.target.value;
+                AppState.ejecFilters.cargos = [];
+                populateEjecFilters();
                 renderEjecutivosTab();
             });
+
+            const cargoBtn = document.getElementById('ej-cargo-dropdown-btn');
+            const cargoMenu = document.getElementById('ej-cargo-dropdown-menu');
+            const cargoWrapper = document.getElementById('ej-cargo-multiselect-wrapper');
+
+            cargoBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isHidden = cargoMenu.classList.contains('hidden');
+                cargoMenu.classList.toggle('hidden', !isHidden);
+                cargoBtn.setAttribute('aria-expanded', String(isHidden));
+            });
+
+            document.addEventListener('click', (e) => {
+                if (cargoWrapper && !cargoWrapper.contains(e.target)) {
+                    cargoMenu.classList.add('hidden');
+                    cargoBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+
             document.getElementById('ej-btn-clear-filter').addEventListener('click', () => {
-                AppState.ejecFilters = { zona: 'ALL', sucursal: 'ALL' };
+                AppState.ejecFilters = { zona: 'ALL', sucursal: 'ALL', cargos: [] };
                 populateEjecFilters();
                 renderEjecutivosTab();
             });
@@ -2613,7 +2749,7 @@
             document.getElementById('btn-export-cm-suc-png').addEventListener('click', () => exportSectionAsPNG('section-cm-sucursal', 'Detalle_Seguros_Sucursal'));
             document.getElementById('btn-export-vs-zonas-png').addEventListener('click', () => exportSectionAsPNG('section-vs-zonas', 'Detalle_VA_SALUD_Zonas'));
             document.getElementById('btn-export-vs-suc-png').addEventListener('click', () => exportSectionAsPNG('section-vs-sucursal', 'Detalle_VA_SALUD_Sucursal'));
-            document.getElementById('btn-export-ej-png').addEventListener('click', () => exportSectionAsPNG('section-detalle-ej', 'Detalle_Asistente_Comercial'));
+            document.getElementById('btn-export-ej-png').addEventListener('click', () => exportSectionAsPNG('section-detalle-ej', 'Dejalle_Ejecutivos'));
 
             // Modo claro / oscuro
             const themeBtn = document.getElementById('btn-theme-toggle');

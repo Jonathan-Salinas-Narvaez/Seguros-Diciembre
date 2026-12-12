@@ -183,7 +183,7 @@
                 Seguros
             </h1>
             <p class="text-sm font-semibold text-slate-600 dark:text-slate-400 mt-1">
-                Cuadro de Mando, Vida/Salud y Detalle Ejecutivos
+                Panel Integral, Vida/Salud y Detalle Ejecutivos
             </p>
 
             <p id="initial-gs-msg" class="text-sm text-slate-600 dark:text-slate-400 mt-3 max-w-lg mx-auto leading-relaxed">
@@ -218,7 +218,7 @@
         <!-- BARRA DE PESTAÑAS DE NAVEGACIÓN (3 PESTAÑAS EN ORDEN EXACTO) -->
         <nav aria-label="Pestañas del reporte" class="flex flex-wrap items-center gap-2 border-b-2 border-slate-200 dark:border-slate-800 pb-2">
             <button type="button" id="tab-btn-cuadro" data-tab="cuadro" class="tab-switch-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-t-lg text-xs sm:text-sm font-bold bg-[#0b2545] text-white shadow-sm transition-all">
-                <span>Cuadro de Mando</span>
+                <span>Panel Integral</span>
             </button>
 
             <button type="button" id="tab-btn-vida-salud" data-tab="vida-salud" class="tab-switch-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-t-lg text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition-all">
@@ -231,7 +231,7 @@
         </nav>
 
         <!-- =========================================================================
-             1. PESTAÑA "Cuadro de Mando" (HOJA "Panel Integral")
+             1. PESTAÑA "Panel Integral" (HOJA "Panel Integral")
              ========================================================================= -->
         <main id="tab-panel-cuadro" class="space-y-4 bg-[#f4f6f9] dark:bg-slate-950">
 
@@ -243,7 +243,7 @@
                                 SEGUROS • HOJA PANEL INTEGRAL
                             </p>
                             <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white leading-tight">
-                                Cuadro de mando/Panel Integral
+                                Panel Integral
                             </h1>
                             <div class="flex flex-wrap items-center gap-2 pt-0.5">
                                 <span id="cm-header-period" class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-sky-400/20 border border-sky-300/30 text-xs font-bold text-sky-200">
@@ -375,15 +375,15 @@
                 </article>
             </section>
 
-            <!-- #5 TABLA POR ZONA: Detalle Seguros Zonas (E6:O13 - No afectada por ningún filtro) -->
+            <!-- TABLA POR ZONA: Detalle Seguros Zonas -->
             <section id="section-cm-zonas" class="space-y-2">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                     <div class="flex items-center gap-2 flex-wrap">
                         <h2 class="text-sm sm:text-base font-bold text-[#0b2545] dark:text-white">
                             Detalle Seguros Zonas
                         </h2>
-                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                            No afectada por filtros • Ordenada por % Cump Final
+                        <span id="cm-zonas-filter-badge" class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                            Clic en una fila para destacar y filtrar sucursal • Ordenada por % Cump Final
                         </span>
                     </div>
                     <button id="btn-export-cm-zonas-png" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-semibold bg-[#0b2545] hover:bg-[#133863] text-white transition self-start sm:self-auto">
@@ -411,13 +411,14 @@
                 </div>
             </section>
 
-            <!-- #6 TABLA POR SUCURSAL: Detalle Seguros Sucursal (Afectada solo por filtro de Zona) -->
+            <!-- TABLA POR SUCURSAL: Detalle Seguros Sucursal -->
             <section id="section-cm-sucursal" class="space-y-2">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                     <div class="flex items-center gap-2 flex-wrap">
                         <h2 class="text-sm sm:text-base font-bold text-[#0b2545] dark:text-white">
                             Detalle Seguros Sucursal
                         </h2>
+                        <span id="cm-suc-active-zona-label" class="text-[11px] font-semibold text-blue-700 dark:text-blue-400"></span>
                         <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                             Haz clic en una fila para destacarla y ver su análisis en Lectura Ejecutiva
                         </span>
@@ -600,15 +601,15 @@
                 </article>
             </section>
 
-            <!-- #5 TABLA POR ZONA: Detalle VA+SALUD Zonas (No afectada por ningún filtro) -->
+            <!-- TABLA POR ZONA: Detalle VA+SALUD Zonas -->
             <section id="section-vs-zonas" class="space-y-2">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                     <div class="flex items-center gap-2 flex-wrap">
                         <h2 class="text-sm sm:text-base font-bold text-[#0b2545] dark:text-white">
                             Detalle VA+SALUD Zonas
                         </h2>
-                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                            No afectada por filtros • Ordenada por %Cump acumulado
+                        <span id="vs-zonas-filter-badge" class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                            Clic en una fila para destacar y filtrar sucursal • Ordenada por %Cump acumulado
                         </span>
                     </div>
                     <button id="btn-export-vs-zonas-png" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-semibold bg-[#0b2545] hover:bg-[#133863] text-white transition self-start sm:self-auto">
@@ -640,12 +641,18 @@
                 </div>
             </section>
 
-            <!-- #6 TABLA POR SUCURSAL: Detalle VA+SALUD Sucursal (Afectada solo por filtro Zona) -->
+            <!-- TABLA POR SUCURSAL: Detalle VA+SALUD Sucursal -->
             <section id="section-vs-sucursal" class="space-y-2">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                    <h2 class="text-sm sm:text-base font-bold text-[#0b2545] dark:text-white">
-                        Detalle VA+SALUD Sucursal
-                    </h2>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h2 class="text-sm sm:text-base font-bold text-[#0b2545] dark:text-white">
+                            Detalle VA+SALUD Sucursal
+                        </h2>
+                        <span id="vs-suc-active-zona-label" class="text-[11px] font-semibold text-blue-700 dark:text-blue-400"></span>
+                        <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                            Haz clic en una fila para destacarla y filtrar la Lectura Ejecutiva
+                        </span>
+                    </div>
                     <button id="btn-export-vs-suc-png" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-semibold bg-[#0b2545] hover:bg-[#133863] text-white transition self-start sm:self-auto">
                         <span>PNG Tabla</span>
                     </button>
@@ -675,6 +682,27 @@
                     </div>
                 </div>
             </section>
+
+            <!-- MENSAJE EJECUTIVO AUTOMÁTICO EN LA PESTAÑA "Vida/Salud": Lectura Ejecutiva -->
+            <section id="section-vs-lectura-ejecutiva" class="bg-white dark:bg-slate-900 rounded-lg p-4 sm:p-5 border-2 border-slate-300 dark:border-slate-700 border-l-4 border-l-[#0b2545] dark:border-l-blue-500 shadow-sm space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-2.5">
+                    <div>
+                        <h2 class="text-sm sm:text-base font-extrabold text-[#0b2545] dark:text-white">
+                            Lectura Ejecutiva
+                        </h2>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                            Seguros de Vida Asistida y Full Ambulatorio (FA) necesarios para alcanzar el 100%, 110%, 120% y 150%
+                        </p>
+                    </div>
+                    <span id="vs-lectura-target-badge" class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold bg-blue-50 text-[#0b2545] dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+                        Vista General
+                    </span>
+                </div>
+
+                <div id="vs-lectura-ejecutiva-content" class="space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                    <p class="text-slate-400">Cargando análisis ejecutivo...</p>
+                </div>
+            </section>
         </main>
 
         <!-- =========================================================================
@@ -697,7 +725,7 @@
                                     -
                                 </span>
                                 <span id="ej-header-zona-sucursal" class="text-xs sm:text-sm text-blue-100/85 font-medium">
-                                    Zona: TODAS | Sucursal: TODAS | Cargo: TODOS
+                                    Zona: TODAS | Sucursal: TODAS | Cargo: TODOS | Ejecutivo: TODOS
                                 </span>
                             </div>
                         </div>
@@ -747,9 +775,9 @@
                 </div>
             </section>
 
-            <!-- Filtros Zona, Sucursal y Por Cargo (Multiselección) -->
+            <!-- Filtros Zona, Sucursal, Por Cargo (Multiselección) y Ejecutivo (Multiselección) -->
             <section class="bg-white dark:bg-slate-900 rounded-lg p-3.5 sm:p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
                     <div>
                         <label for="ej-filter-zona" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">ZONA</label>
                         <select id="ej-filter-zona" class="w-full min-h-[42px] rounded-md border-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-medium text-xs sm:text-sm px-3 py-2 leading-normal focus:outline-none focus:ring-2 focus:ring-[#0b2545]">
@@ -777,6 +805,19 @@
                         </div>
                     </div>
 
+                    <div id="ej-ejecutivo-multiselect-wrapper" class="relative">
+                        <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">EJECUTIVO</label>
+                        <button id="ej-ejecutivo-dropdown-btn" type="button" aria-expanded="false" class="w-full min-h-[42px] rounded-md border-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-medium text-xs sm:text-sm px-3 py-2 flex items-center justify-between gap-2 focus:outline-none focus:ring-2 focus:ring-[#0b2545]">
+                            <span id="ej-ejecutivo-dropdown-label" class="truncate text-left">Todos los Ejecutivos</span>
+                            <svg class="w-4 h-4 shrink-0 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div id="ej-ejecutivo-dropdown-menu" class="hidden absolute left-0 right-0 mt-1.5 z-30 bg-white dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-700 rounded-lg shadow-lg max-h-64 overflow-y-auto p-2 space-y-1">
+                            <div id="ej-ejecutivo-options-list" class="space-y-1"></div>
+                        </div>
+                    </div>
+
                     <div>
                         <button id="ej-btn-clear-filter" type="button" class="w-full min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-md bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm px-3 py-2 border border-slate-300 dark:border-slate-700 transition">
                             <span>Limpiar Filtros</span>
@@ -785,7 +826,7 @@
                 </div>
             </section>
 
-            <!-- Fila 1 de Tarjetas KPI (Afectadas por Zona, Sucursal y Por Cargo) -->
+            <!-- Fila 1 de Tarjetas KPI (Afectadas por filtros) -->
             <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 items-stretch">
                 <article class="bg-white dark:bg-slate-900 rounded-lg p-3.5 border-2 border-slate-300 dark:border-slate-700 border-t-4 border-t-emerald-600 shadow-sm flex flex-col justify-between min-w-0">
                     <div>
@@ -832,8 +873,8 @@
                 </article>
             </section>
 
-            <!-- Fila 2 de Tarjetas KPI: Mejor Cruce Cesantía y Mejor Cruce Desgravamen -->
-            <section class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-stretch">
+            <!-- Fila 2 de Tarjetas KPI: Mejor Cruce Cesantía, Mejor Cruce Desgravamen y Mejor %Cruce AV/SAV -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 items-stretch">
                 <article class="bg-white dark:bg-slate-900 rounded-lg p-3.5 border-2 border-slate-300 dark:border-slate-700 border-t-4 border-t-orange-500 shadow-sm flex flex-col justify-between min-w-0">
                     <div>
                         <span class="text-[10px] font-extrabold uppercase tracking-wider text-orange-700 dark:text-orange-400">
@@ -855,9 +896,20 @@
                     </div>
                     <p id="ej-kpi6-detail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 tabular-nums">Cruce Seg. Desg.: 0.0% | Cump (Meta 70%): 0.0%</p>
                 </article>
+
+                <article class="bg-white dark:bg-slate-900 rounded-lg p-3.5 border-2 border-slate-300 dark:border-slate-700 border-t-4 border-t-teal-600 shadow-sm flex flex-col justify-between min-w-0">
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+                            EJECUTIVO CON MEJOR %CRUCE AV/SAV
+                        </span>
+                        <h2 id="ej-kpi7-nombre" class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white mt-1.5 leading-snug uppercase break-words">-</h2>
+                        <p id="ej-kpi7-sucursal" class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 mt-1">Sucursal: -</p>
+                    </div>
+                    <p id="ej-kpi7-detail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 tabular-nums">% Cruce AV/SAV: 0.0% | Seg: 0 / Trx: 0</p>
+                </article>
             </section>
 
-            <!-- #5 TABLA POR ASISTENTE: Detalle Ejecutivos -->
+            <!-- TABLA POR ASISTENTE: Detalle Ejecutivos -->
             <section id="section-detalle-ej" class="space-y-2">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                     <div class="flex items-center gap-2 flex-wrap">
@@ -928,6 +980,11 @@
                                             <span>% Cump. Ces. (45%)</span><span id="sort-ind-cumpSegCes" class="text-[10px] opacity-75">↕</span>
                                         </button>
                                     </th>
+                                    <th class="py-2.5 px-2.5 text-center">
+                                        <button type="button" data-sort-key="cruceAvSav" data-sort-type="number" class="sort-btn ej-sort-btn">
+                                            <span>% Cruce AV/SAV</span><span id="sort-ind-cruceAvSav" class="text-[10px] opacity-75">↕</span>
+                                        </button>
+                                    </th>
                                 </tr>
                             </thead>
                             <tbody id="ej-table-tbody" class="text-xs"></tbody>
@@ -953,8 +1010,29 @@
                     </span>
                 </div>
 
-                <div id="ej-lectura-ejecutiva-content" class="space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                <div id="ej-lectura-ejecutiva-content" class="space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
                     <p class="text-slate-400">Cargando análisis ejecutivo...</p>
+                </div>
+            </section>
+
+            <!-- SECCIÓN INFERIOR: Lectura Ejecutiva para % Cruce AV/SAV al 65% -->
+            <section id="section-ej-lectura-avsav" class="bg-white dark:bg-slate-900 rounded-lg p-4 sm:p-5 border-2 border-slate-300 dark:border-slate-700 border-l-4 border-l-teal-600 dark:border-l-teal-400 shadow-sm space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-2.5">
+                    <div>
+                        <h2 class="text-sm sm:text-base font-extrabold text-[#0b2545] dark:text-white">
+                            Lectura Ejecutiva
+                        </h2>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                            Transacciones de AV+SAV necesarias para alcanzar el 65% de % Cruce AV/SAV (cada +1 seguro suma +1 al total de TRX)
+                        </p>
+                    </div>
+                    <span id="ej-avsav-target-badge" class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold bg-teal-50 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300 border border-teal-200 dark:border-teal-800">
+                        Meta Cruce AV+SAV: 65%
+                    </span>
+                </div>
+
+                <div id="ej-lectura-avsav-content" class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                    <p class="text-slate-400">Cargando lectura ejecutiva de AV+SAV...</p>
                 </div>
             </section>
         </main>
@@ -1075,7 +1153,7 @@
                 .trim()
                 .toLowerCase()
                 .normalize('NFD')
-                .replace(/[̀-ͯ]/g, '')
+                .replace(/[\u0300-\u036f]/g, '')
                 .replace(/\s+/g, ' ');
         }
 
@@ -1122,11 +1200,12 @@
             lastLocalFileName: '',
             periodText: '',
 
-            // Pestaña 1: Cuadro de Mando (Panel Integral)
+            // Pestaña 1: Panel Integral
             panelZonaRows: [],
             panelTotalPais: null,
             panelSucRows: [],
             cmZonaFilter: 'ALL',
+            cmSelectedZonaRow: null,
             selectedSucursal: null,
 
             // Pestaña 2: Vida/Salud (Asoc. Credito / No Asoc. Credito)
@@ -1134,10 +1213,12 @@
             vsTotalPais: null,
             vsSucRows: [],
             vsZonaFilter: 'ALL',
+            vsSelectedZonaRow: null,
+            vsSelectedSucursal: null,
 
             // Pestaña 3: Detalle Ejecutivos (Detalle Ejec CCSS)
             ejecRows: [],
-            ejecFilters: { zona: 'ALL', sucursal: 'ALL', cargos: [] },
+            ejecFilters: { zona: 'ALL', sucursal: 'ALL', cargos: [], ejecutivos: [] },
             ejecSort: { key: null, dir: 'desc', type: 'number' },
             selectedEjecKey: null
         };
@@ -1170,7 +1251,7 @@
             if (val === null || val === undefined || val === '') return 0;
 
             let str = String(val).trim();
-            if (!str || ['-', 'n/a', '#n/a', 'nan', '#div/0!', '#value!', '#ref!'].includes(str.toLowerCase())) {
+            if (!str || ['-', 'n/a', '#n/a', 'nan', '#div/0!', '#value!', '#ref!', '#¡div/0!'].includes(str.toLowerCase())) {
                 return 0;
             }
 
@@ -1788,6 +1869,30 @@
             const idxSegCes = findCol([h => h === 'seg. ces.', h => h === 'seg. ces', h => h === 'seg ces'], idxNombre + 9);
             const idxTrxCes = findCol([h => h === 'trx. ces', h => h === 'trx. ces.', h => h === 'trx ces'], idxNombre + 10);
 
+            const idxTotalSegAvSav = findCol([
+                h => h.includes('total seg') && h.includes('av') && h.includes('sav'),
+                h => h.includes('total seg av + sav'),
+                h => h.includes('seg av + sav'),
+                h => h.includes('seg av+sav'),
+                h => h.includes('seg av/sav'),
+                h => h === 'av + sav' || h === 'av+sav'
+            ], 30);
+
+            const idxSegAvCes = findCol([h => h === 'seg. av ces', h => h === 'seg av ces', h => h.includes('seg av') && h.includes('ces')], 22);
+            const idxSegAvDesg = findCol([h => h === 'seg. av desg', h => h === 'seg av desg', h => h.includes('seg av') && h.includes('desg')], 23);
+            const idxTrxOfertaAv = findCol([
+                h => h === 'trx oferta av',
+                h => h === 'trx oferta av.',
+                h => h.includes('oferta av') && !h.includes('sav')
+            ], 25);
+            const idxSegSavCes = findCol([h => h === 'seg. sav ces', h => h === 'seg sav ces', h => h.includes('seg sav') && h.includes('ces')], 26);
+            const idxSegSavDesg = findCol([h => h === 'seg. sav desg', h => h === 'seg sav desg', h => h.includes('seg sav') && h.includes('desg')], 27);
+            const idxTrxOfertaSav = findCol([
+                h => h === 'trx oferta sav',
+                h => h === 'trx oferta sav.',
+                h => h.includes('oferta sav') && !h.includes('av ')
+            ], 29);
+
             const dataStartIdx = headerRowIdx !== -1
                 ? headerRowIdx + 1
                 : GoogleSheetConfig.startRowDetalleEjec;
@@ -1812,6 +1917,20 @@
                 const rawCargo = idxCargo !== -1 ? String(row[idxCargo] ?? '').trim() : '';
                 const cargo = rawCargo ? rawCargo.replace(/\s+/g, ' ').trim().toUpperCase() : 'SIN CARGO';
 
+                const segAvCes = idxSegAvCes !== -1 ? parseNumberFlexible(row[idxSegAvCes]) : 0;
+                const segAvDesg = idxSegAvDesg !== -1 ? parseNumberFlexible(row[idxSegAvDesg]) : 0;
+                const segSavCes = idxSegSavCes !== -1 ? parseNumberFlexible(row[idxSegSavCes]) : 0;
+                const segSavDesg = idxSegSavDesg !== -1 ? parseNumberFlexible(row[idxSegSavDesg]) : 0;
+
+                const totalSegAvSav = idxTotalSegAvSav !== -1
+                    ? parseNumberFlexible(row[idxTotalSegAvSav])
+                    : (segAvCes + segAvDesg + segSavCes + segSavDesg);
+
+                const trxOfertaAv = idxTrxOfertaAv !== -1 ? parseNumberFlexible(row[idxTrxOfertaAv]) : 0;
+                const trxOfertaSav = idxTrxOfertaSav !== -1 ? parseNumberFlexible(row[idxTrxOfertaSav]) : 0;
+
+                const trxOfertaAvSav = trxOfertaAv + trxOfertaSav;
+
                 items.push({
                     nombre: upperNombre,
                     sucursal: upperSuc,
@@ -1824,7 +1943,11 @@
                     segDesg: parseNumberFlexible(row[idxSegDesg]),
                     trxDesg: parseNumberFlexible(row[idxTrxDesg]),
                     segCes: parseNumberFlexible(row[idxSegCes]),
-                    trxCes: parseNumberFlexible(row[idxTrxCes])
+                    trxCes: parseNumberFlexible(row[idxTrxCes]),
+                    totalSegAvSav,
+                    trxOfertaAv,
+                    trxOfertaSav,
+                    trxOfertaAvSav
                 });
             }
 
@@ -1868,10 +1991,14 @@
             AppState.panelZonaRows = panelData.zonaRows;
             AppState.panelTotalPais = panelData.totalPais;
             AppState.panelSucRows = panelData.sucRows;
+            AppState.cmSelectedZonaRow = null;
+            AppState.selectedSucursal = null;
 
             AppState.vsZonaRows = asocData.zonaRows;
             AppState.vsTotalPais = asocData.totalPais;
             AppState.vsSucRows = asocData.sucRows;
+            AppState.vsSelectedZonaRow = null;
+            AppState.vsSelectedSucursal = null;
 
             AppState.ejecRows = ejecRows;
             AppState.selectedEjecKey = null;
@@ -1913,8 +2040,13 @@
         }
 
         /* =========================================================================
-           1. RENDER PESTAÑA "Cuadro de Mando" (Panel Integral)
+           1. RENDER PESTAÑA "Panel Integral"
            ========================================================================= */
+        function getEffectiveCmZonaFilter() {
+            if (AppState.cmSelectedZonaRow) return AppState.cmSelectedZonaRow;
+            return AppState.cmZonaFilter;
+        }
+
         function computePanelWeightedOrExactMetrics(filteredSucs, zonaSel) {
             if (zonaSel === 'ALL' && AppState.panelTotalPais) {
                 return AppState.panelTotalPais;
@@ -1941,7 +2073,7 @@
             const matches = AppState.ejecRows.filter(e => normalizeText(e.sucursal) === normSuc);
             if (matches.length === 0) return 0;
             if (fieldKey === 'avSavCes') {
-                return matches.reduce((s, e) => s + e.segCes, 0);
+                return matches.reduce((s, e) => s + (e.totalSegAvSav || e.segCes), 0);
             }
             if (fieldKey === 'cesantiaTr') {
                 return matches.reduce((s, e) => s + e.segCes, 0);
@@ -2050,12 +2182,19 @@
 
         function renderCuadroMandoTab() {
             renderPeriodAcrossAllTabs();
-            const zonaSel = AppState.cmZonaFilter;
+            const zonaSel = getEffectiveCmZonaFilter();
             const allSucs = AppState.panelSucRows;
             const filteredSucs = allSucs.filter(s => zonaSel === 'ALL' || s.zona === zonaSel);
 
             document.getElementById('cm-header-zona-info').textContent = `Zona: ${zonaSel === 'ALL' ? 'TODAS' : zonaSel}`;
             document.getElementById('cm-header-rows-count').textContent = `${formatInt(filteredSucs.length)} sucursales`;
+
+            const activeZonaLabel = document.getElementById('cm-suc-active-zona-label');
+            if (activeZonaLabel) {
+                activeZonaLabel.textContent = AppState.cmSelectedZonaRow
+                    ? `• Filtrado por zona seleccionada: ${AppState.cmSelectedZonaRow}`
+                    : (AppState.cmZonaFilter !== 'ALL' ? `• Zona: ${AppState.cmZonaFilter}` : '');
+            }
 
             const hdrMetrics = computePanelWeightedOrExactMetrics(filteredSucs, zonaSel);
             document.getElementById('cm-hdr-avsav').textContent = formatPct(hdrMetrics.avSavCes);
@@ -2066,38 +2205,38 @@
 
             if (filteredSucs.length === 0) {
                 ['cm-kpi1', 'cm-kpi2', 'cm-kpi3', 'cm-kpi4', 'cm-kpi5'].forEach(p => {
-                    document.getElementById(`${p}-nombre`).textContent = 'Sin datos';
+                    document.getElementById(`${p}-nombre`).textContent = 'Aun sin venta';
                     document.getElementById(`${p}-zona`).textContent = 'Zona: -';
                     document.getElementById(`${p}-detail`).textContent = 'Cant: 0 | %: 0.0%';
                 });
             } else {
                 const k1 = [...filteredSucs].sort((a, b) => b.avSavCes - a.avSavCes)[0];
                 const k1Cant = getSucursalCantidadFromExecs(k1.sucursal, 'avSavCes');
-                document.getElementById('cm-kpi1-nombre').textContent = k1.sucursal;
+                document.getElementById('cm-kpi1-nombre').textContent = (k1Cant === 0 && k1.avSavCes === 0) ? 'Aun sin venta' : k1.sucursal;
                 document.getElementById('cm-kpi1-zona').textContent = `Zona: ${k1.zona}`;
                 document.getElementById('cm-kpi1-detail').textContent = `Cant: ${formatInt(k1Cant)} | AV-SAV CES.: ${formatPct(k1.avSavCes)}`;
 
                 const k2 = [...filteredSucs].sort((a, b) => b.cesantiaTr - a.cesantiaTr)[0];
                 const k2Cant = getSucursalCantidadFromExecs(k2.sucursal, 'cesantiaTr');
-                document.getElementById('cm-kpi2-nombre').textContent = k2.sucursal;
+                document.getElementById('cm-kpi2-nombre').textContent = (k2Cant === 0 && k2.cesantiaTr === 0) ? 'Aun sin venta' : k2.sucursal;
                 document.getElementById('cm-kpi2-zona').textContent = `Zona: ${k2.zona}`;
                 document.getElementById('cm-kpi2-detail').textContent = `Cant: ${formatInt(k2Cant)} | CESANTIA TR: ${formatPct(k2.cesantiaTr)}`;
 
                 const k3 = [...filteredSucs].sort((a, b) => b.desgravamenTr - a.desgravamenTr)[0];
                 const k3Cant = getSucursalCantidadFromExecs(k3.sucursal, 'desgravamenTr');
-                document.getElementById('cm-kpi3-nombre').textContent = k3.sucursal;
+                document.getElementById('cm-kpi3-nombre').textContent = (k3Cant === 0 && k3.desgravamenTr === 0) ? 'Aun sin venta' : k3.sucursal;
                 document.getElementById('cm-kpi3-zona').textContent = `Zona: ${k3.zona}`;
                 document.getElementById('cm-kpi3-detail').textContent = `Cant: ${formatInt(k3Cant)} | DESGRAVAMEN TR: ${formatPct(k3.desgravamenTr)}`;
 
                 const k4 = [...filteredSucs].sort((a, b) => b.vidaSalud - a.vidaSalud)[0];
                 const k4Cant = getSucursalCantidadFromExecs(k4.sucursal, 'vidaSalud');
-                document.getElementById('cm-kpi4-nombre').textContent = k4.sucursal;
+                document.getElementById('cm-kpi4-nombre').textContent = (k4Cant === 0 && k4.vidaSalud === 0) ? 'Aun sin venta' : k4.sucursal;
                 document.getElementById('cm-kpi4-zona').textContent = `Zona: ${k4.zona}`;
                 document.getElementById('cm-kpi4-detail').textContent = `Cant: ${formatInt(k4Cant)} | VIDA + SALUD: ${formatPct(k4.vidaSalud)}`;
 
                 const k5 = [...filteredSucs].sort((a, b) => b.cumpFinal - a.cumpFinal)[0];
                 const k5Cant = getSucursalCantidadFromExecs(k5.sucursal, 'cumpFinal');
-                document.getElementById('cm-kpi5-nombre').textContent = k5.sucursal;
+                document.getElementById('cm-kpi5-nombre').textContent = (k5Cant === 0 && k5.cumpFinal === 0) ? 'Aun sin venta' : k5.sucursal;
                 document.getElementById('cm-kpi5-zona').textContent = `Zona: ${k5.zona}`;
                 document.getElementById('cm-kpi5-detail').textContent = `Cant: ${formatInt(k5Cant)} | % Cump Final: ${formatPct(k5.cumpFinal)}`;
             }
@@ -2127,16 +2266,22 @@
                 cumpFinal: zoneTableRows.reduce((s, r) => s + r.cumpFinal, 0) / (zoneTableRows.length || 1)
             };
 
-            document.getElementById('cm-zonas-tbody').innerHTML = zoneTableRows.map(z => `
-                <tr class="hover:bg-blue-50/40 dark:hover:bg-slate-800/70 transition-colors">
-                    <td class="py-3 px-3 text-center font-bold text-slate-900 dark:text-white">${z.zona}</td>
-                    <td class="py-3 px-3 text-center font-bold text-slate-800 dark:text-slate-100 tabular-nums">${formatPct(z.avSavCes)}</td>
-                    <td class="py-3 px-3 text-center font-bold text-sky-700 dark:text-sky-400 tabular-nums">${formatPct(z.cesantiaTr)}</td>
-                    <td class="py-3 px-3 text-center font-bold text-amber-700 dark:text-amber-400 tabular-nums">${formatPct(z.desgravamenTr)}</td>
-                    <td class="py-3 px-3 text-center font-bold text-indigo-700 dark:text-indigo-400 tabular-nums">${formatPct(z.vidaSalud)}</td>
-                    <td class="py-3 px-3 text-center font-extrabold text-emerald-700 dark:text-emerald-400 tabular-nums">${formatPct(z.cumpFinal)}</td>
-                </tr>
-            `).join('');
+            document.getElementById('cm-zonas-tbody').innerHTML = zoneTableRows.map(z => {
+                const isSelected = AppState.cmSelectedZonaRow === z.zona;
+                const rowClass = isSelected
+                    ? 'bg-blue-100/95 dark:bg-blue-900/60 ring-2 ring-inset ring-blue-600 cursor-pointer transition-colors'
+                    : 'hover:bg-blue-50/50 dark:hover:bg-slate-800/70 cursor-pointer transition-colors';
+                return `
+                    <tr data-zona-row="${z.zona}" class="cm-zona-row ${rowClass}">
+                        <td class="py-3 px-3 text-center font-bold text-slate-900 dark:text-white">${z.zona}${isSelected ? ' ✓' : ''}</td>
+                        <td class="py-3 px-3 text-center font-bold text-slate-800 dark:text-slate-100 tabular-nums">${formatPct(z.avSavCes)}</td>
+                        <td class="py-3 px-3 text-center font-bold text-sky-700 dark:text-sky-400 tabular-nums">${formatPct(z.cesantiaTr)}</td>
+                        <td class="py-3 px-3 text-center font-bold text-amber-700 dark:text-amber-400 tabular-nums">${formatPct(z.desgravamenTr)}</td>
+                        <td class="py-3 px-3 text-center font-bold text-indigo-700 dark:text-indigo-400 tabular-nums">${formatPct(z.vidaSalud)}</td>
+                        <td class="py-3 px-3 text-center font-extrabold text-emerald-700 dark:text-emerald-400 tabular-nums">${formatPct(z.cumpFinal)}</td>
+                    </tr>
+                `;
+            }).join('');
 
             document.getElementById('cm-zonas-tfoot').innerHTML = `
                 <tr>
@@ -2148,6 +2293,23 @@
                     <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(totalPaisRow.cumpFinal)}</td>
                 </tr>
             `;
+
+            document.querySelectorAll('.cm-zona-row').forEach(tr => {
+                tr.addEventListener('click', () => {
+                    const clickedZona = tr.dataset.zonaRow;
+                    if (AppState.cmSelectedZonaRow === clickedZona) {
+                        AppState.cmSelectedZonaRow = null;
+                        AppState.cmZonaFilter = 'ALL';
+                        document.getElementById('cm-filter-zona').value = 'ALL';
+                    } else {
+                        AppState.cmSelectedZonaRow = clickedZona;
+                        AppState.cmZonaFilter = clickedZona;
+                        document.getElementById('cm-filter-zona').value = clickedZona;
+                    }
+                    AppState.selectedSucursal = null;
+                    renderCuadroMandoTab();
+                });
+            });
 
             const sucSorted = [...filteredSucs].sort((a, b) => b.cumpFinal - a.cumpFinal);
 
@@ -2178,21 +2340,15 @@
                 }).join('');
 
                 const n = sucSorted.length;
-                const avgAvSav = hdrMetrics.avSavCes;
-                const avgCes = hdrMetrics.cesantiaTr;
-                const avgDesg = hdrMetrics.desgravamenTr;
-                const avgVs = hdrMetrics.vidaSalud;
-                const avgFinal = hdrMetrics.cumpFinal;
-
                 document.getElementById('cm-suc-tfoot').innerHTML = `
                     <tr>
                         <td class="py-3.5 px-3 text-center uppercase">TOTAL (${n})</td>
                         <td class="py-3.5 px-3 text-center text-slate-400">-</td>
-                        <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(avgAvSav)}</td>
-                        <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(avgCes)}</td>
-                        <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(avgDesg)}</td>
-                        <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(avgVs)}</td>
-                        <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(avgFinal)}</td>
+                        <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(hdrMetrics.avSavCes)}</td>
+                        <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(hdrMetrics.cesantiaTr)}</td>
+                        <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(hdrMetrics.desgravamenTr)}</td>
+                        <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(hdrMetrics.vidaSalud)}</td>
+                        <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(hdrMetrics.cumpFinal)}</td>
                     </tr>
                 `;
 
@@ -2238,14 +2394,93 @@
             AppState.vsZonaFilter = sel.value;
         }
 
+        function getEffectiveVsZonaFilter() {
+            if (AppState.vsSelectedZonaRow) return AppState.vsSelectedZonaRow;
+            return AppState.vsZonaFilter;
+        }
+
+        function buildLecturaEjecutivaVidaSaludSucursal(sucObj) {
+            if (!sucObj) return '';
+            const targets = [100, 110, 120, 150];
+            const sucTitle = formatNombreTitleCase(sucObj.sucursal);
+
+            const totalMeta = sucObj.totalMetaAcum || (sucObj.vaMetaAcum + sucObj.saludMetaAcum) || 0;
+            const currentSegTotal = sucObj.totalSeg || (sucObj.segVida + sucObj.segVidaBonif + sucObj.segFa + sucObj.segEgra) || 0;
+
+            const vaShare = totalMeta > 0
+                ? (sucObj.vaMetaAcum > 0 ? sucObj.vaMetaAcum / totalMeta : 0.5)
+                : 0.5;
+            const saludShare = totalMeta > 0
+                ? (sucObj.saludMetaAcum > 0 ? sucObj.saludMetaAcum / totalMeta : (1 - vaShare))
+                : 0.5;
+
+            function calcNeededForPct(pct) {
+                const targetFactor = pct / 100;
+                const totalNeededForPct = totalMeta > 0
+                    ? Math.ceil(totalMeta * targetFactor)
+                    : Math.ceil(currentSegTotal * targetFactor);
+
+                const totalDeltaNeeded = Math.max(0, totalNeededForPct - currentSegTotal);
+
+                const vaTargetSeg = sucObj.vaMetaAcum > 0 ? Math.ceil(sucObj.vaMetaAcum * targetFactor) : null;
+                const vaCurrentSeg = sucObj.segVida + sucObj.segVidaBonif;
+                const vaDelta = vaTargetSeg !== null
+                    ? Math.max(0, vaTargetSeg - vaCurrentSeg)
+                    : Math.round(totalDeltaNeeded * vaShare);
+
+                const saludTargetSeg = sucObj.saludMetaAcum > 0 ? Math.ceil(sucObj.saludMetaAcum * targetFactor) : null;
+                const saludCurrentSeg = sucObj.segFa + sucObj.segEgra;
+                const saludDelta = saludTargetSeg !== null
+                    ? Math.max(0, saludTargetSeg - saludCurrentSeg)
+                    : Math.max(0, totalDeltaNeeded - vaDelta);
+
+                return {
+                    pct,
+                    vidaNeeded: vaDelta,
+                    faNeeded: saludDelta
+                };
+            }
+
+            const firstItem = calcNeededForPct(100);
+            const ejemploLinea = `"Sucursal de ${sucTitle} necesita realizar ${formatInt(firstItem.vidaNeeded)} seguros de Vida Asistida para lograr el 100% y ${formatInt(firstItem.faNeeded)} de Full Ambulatorio para lograr el 100%"`;
+
+            const tramosBadges = targets.map(pct => {
+                const item = calcNeededForPct(pct);
+                return `<span class="inline-flex flex-wrap items-center gap-1 px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs tabular-nums">
+                    <strong class="text-[#0b2545] dark:text-sky-300">${pct}%:</strong>
+                    <span><strong>${formatInt(item.vidaNeeded)}</strong> Vida Asistida</span>
+                    <span class="text-slate-400">•</span>
+                    <span><strong>${formatInt(item.faNeeded)}</strong> Full Ambulatorio (FA)</span>
+                </span>`;
+            }).join('');
+
+            return `
+                <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+                    <p class="text-xs sm:text-sm font-medium text-slate-900 dark:text-white">
+                        ${ejemploLinea}
+                    </p>
+                    <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                        ${tramosBadges}
+                    </div>
+                </div>
+            `;
+        }
+
         function renderVidaSaludTab() {
             renderPeriodAcrossAllTabs();
-            const zonaSel = AppState.vsZonaFilter;
+            const zonaSel = getEffectiveVsZonaFilter();
             const allSucs = AppState.vsSucRows;
             const filteredSucs = allSucs.filter(s => zonaSel === 'ALL' || s.zona === zonaSel);
 
             document.getElementById('vs-header-zona-info').textContent = `Zona: ${zonaSel === 'ALL' ? 'TODAS' : zonaSel}`;
             document.getElementById('vs-header-rows-count').textContent = `${formatInt(filteredSucs.length)} sucursales`;
+
+            const activeVsZonaLabel = document.getElementById('vs-suc-active-zona-label');
+            if (activeVsZonaLabel) {
+                activeVsZonaLabel.textContent = AppState.vsSelectedZonaRow
+                    ? `• Filtrado por zona seleccionada: ${AppState.vsSelectedZonaRow}`
+                    : (AppState.vsZonaFilter !== 'ALL' ? `• Zona: ${AppState.vsZonaFilter}` : '');
+            }
 
             const totVida = filteredSucs.reduce((s, r) => s + r.segVida, 0);
             const totBonif = filteredSucs.reduce((s, r) => s + r.segVidaBonif, 0);
@@ -2273,32 +2508,32 @@
 
             if (filteredSucs.length === 0) {
                 ['vs-kpi1', 'vs-kpi2', 'vs-kpi3', 'vs-kpi4'].forEach(p => {
-                    document.getElementById(`${p}-nombre`).textContent = 'Sin datos';
+                    document.getElementById(`${p}-nombre`).textContent = 'Aun sin venta';
                     document.getElementById(`${p}-zona`).textContent = 'Zona: -';
                     document.getElementById(`${p}-detail`).textContent = 'Cant: 0 | %: 0.0%';
                 });
             } else {
                 const k1 = [...filteredSucs].sort((a, b) => b.segVida - a.segVida)[0];
                 const k1Pct = totVida > 0 ? (k1.segVida / totVida) * 100 : k1.vaPctCump;
-                document.getElementById('vs-kpi1-nombre').textContent = k1.sucursal;
+                document.getElementById('vs-kpi1-nombre').textContent = k1.segVida === 0 ? 'Aun sin venta' : k1.sucursal;
                 document.getElementById('vs-kpi1-zona').textContent = `Zona: ${k1.zona}`;
                 document.getElementById('vs-kpi1-detail').textContent = `Seg. Vida: ${formatInt(k1.segVida)} | Part: ${formatPct(k1Pct)} (Cump VA: ${formatPct(k1.vaPctCump)})`;
 
                 const k2 = [...filteredSucs].sort((a, b) => b.segVidaBonif - a.segVidaBonif)[0];
                 const k2Pct = totBonif > 0 ? (k2.segVidaBonif / totBonif) * 100 : k2.vaPctCump;
-                document.getElementById('vs-kpi2-nombre').textContent = k2.sucursal;
+                document.getElementById('vs-kpi2-nombre').textContent = k2.segVidaBonif === 0 ? 'Aun sin venta' : k2.sucursal;
                 document.getElementById('vs-kpi2-zona').textContent = `Zona: ${k2.zona}`;
                 document.getElementById('vs-kpi2-detail').textContent = `Bonificación: ${formatInt(k2.segVidaBonif)} | Part: ${formatPct(k2Pct)} (Cump VA: ${formatPct(k2.vaPctCump)})`;
 
                 const k3 = [...filteredSucs].sort((a, b) => b.segFa - a.segFa)[0];
                 const k3Pct = totFa > 0 ? (k3.segFa / totFa) * 100 : k3.saludPctCump;
-                document.getElementById('vs-kpi3-nombre').textContent = k3.sucursal;
+                document.getElementById('vs-kpi3-nombre').textContent = k3.segFa === 0 ? 'Aun sin venta' : k3.sucursal;
                 document.getElementById('vs-kpi3-zona').textContent = `Zona: ${k3.zona}`;
                 document.getElementById('vs-kpi3-detail').textContent = `Seg. FA: ${formatInt(k3.segFa)} | Part: ${formatPct(k3Pct)} (Cump Salud: ${formatPct(k3.saludPctCump)})`;
 
                 const k4 = [...filteredSucs].sort((a, b) => b.segEgra - a.segEgra)[0];
                 const k4Pct = totEgra > 0 ? (k4.segEgra / totEgra) * 100 : k4.saludPctCump;
-                document.getElementById('vs-kpi4-nombre').textContent = k4.sucursal;
+                document.getElementById('vs-kpi4-nombre').textContent = k4.segEgra === 0 ? 'Aun sin venta' : k4.sucursal;
                 document.getElementById('vs-kpi4-zona').textContent = `Zona: ${k4.zona}`;
                 document.getElementById('vs-kpi4-detail').textContent = `Seg. EGRA: ${formatInt(k4.segEgra)} | Part: ${formatPct(k4Pct)} (Cump Salud: ${formatPct(k4.saludPctCump)})`;
             }
@@ -2355,20 +2590,26 @@
                 zTot.pctCumpAcum = totM > 0 ? (totS / totM) * 100 : 0;
             }
 
-            document.getElementById('vs-zonas-tbody').innerHTML = zoneRows.map(z => `
-                <tr class="hover:bg-blue-50/40 dark:hover:bg-slate-800/70 transition-colors">
-                    <td class="py-3 px-3 text-center font-bold text-slate-900 dark:text-white">${z.zona}</td>
-                    <td class="py-3 px-3 text-center font-bold text-slate-800 dark:text-slate-100 tabular-nums">${formatInt(z.segVida)}</td>
-                    <td class="py-3 px-3 text-center font-bold text-slate-800 dark:text-slate-100 tabular-nums">${formatInt(z.segVidaBonif)}</td>
-                    <td class="py-3 px-3 text-center font-semibold text-slate-600 dark:text-slate-300 tabular-nums">${formatInt(z.vaMetaAcum)}</td>
-                    <td class="py-3 px-3 text-center font-bold text-sky-700 dark:text-sky-400 tabular-nums">${formatPct(z.vaPctCump)}</td>
-                    <td class="py-3 px-3 text-center font-bold text-slate-800 dark:text-slate-100 tabular-nums">${formatInt(z.segFa)}</td>
-                    <td class="py-3 px-3 text-center font-bold text-slate-800 dark:text-slate-100 tabular-nums">${formatInt(z.segEgra)}</td>
-                    <td class="py-3 px-3 text-center font-semibold text-slate-600 dark:text-slate-300 tabular-nums">${formatInt(z.saludMetaAcum)}</td>
-                    <td class="py-3 px-3 text-center font-bold text-indigo-700 dark:text-indigo-400 tabular-nums">${formatPct(z.saludPctCump)}</td>
-                    <td class="py-3 px-3 text-center font-extrabold text-emerald-700 dark:text-emerald-400 tabular-nums">${formatPct(z.pctCumpAcum)}</td>
-                </tr>
-            `).join('');
+            document.getElementById('vs-zonas-tbody').innerHTML = zoneRows.map(z => {
+                const isSelected = AppState.vsSelectedZonaRow === z.zona;
+                const rowClass = isSelected
+                    ? 'bg-blue-100/95 dark:bg-blue-900/60 ring-2 ring-inset ring-blue-600 cursor-pointer transition-colors'
+                    : 'hover:bg-blue-50/50 dark:hover:bg-slate-800/70 cursor-pointer transition-colors';
+                return `
+                    <tr data-vs-zona-row="${z.zona}" class="vs-zona-row ${rowClass}">
+                        <td class="py-3 px-3 text-center font-bold text-slate-900 dark:text-white">${z.zona}${isSelected ? ' ✓' : ''}</td>
+                        <td class="py-3 px-3 text-center font-bold text-slate-800 dark:text-slate-100 tabular-nums">${formatInt(z.segVida)}</td>
+                        <td class="py-3 px-3 text-center font-bold text-slate-800 dark:text-slate-100 tabular-nums">${formatInt(z.segVidaBonif)}</td>
+                        <td class="py-3 px-3 text-center font-semibold text-slate-600 dark:text-slate-300 tabular-nums">${formatInt(z.vaMetaAcum)}</td>
+                        <td class="py-3 px-3 text-center font-bold text-sky-700 dark:text-sky-400 tabular-nums">${formatPct(z.vaPctCump)}</td>
+                        <td class="py-3 px-3 text-center font-bold text-slate-800 dark:text-slate-100 tabular-nums">${formatInt(z.segFa)}</td>
+                        <td class="py-3 px-3 text-center font-bold text-slate-800 dark:text-slate-100 tabular-nums">${formatInt(z.segEgra)}</td>
+                        <td class="py-3 px-3 text-center font-semibold text-slate-600 dark:text-slate-300 tabular-nums">${formatInt(z.saludMetaAcum)}</td>
+                        <td class="py-3 px-3 text-center font-bold text-indigo-700 dark:text-indigo-400 tabular-nums">${formatPct(z.saludPctCump)}</td>
+                        <td class="py-3 px-3 text-center font-extrabold text-emerald-700 dark:text-emerald-400 tabular-nums">${formatPct(z.pctCumpAcum)}</td>
+                    </tr>
+                `;
+            }).join('');
 
             document.getElementById('vs-zonas-tfoot').innerHTML = `
                 <tr>
@@ -2385,27 +2626,54 @@
                 </tr>
             `;
 
+            document.querySelectorAll('.vs-zona-row').forEach(tr => {
+                tr.addEventListener('click', () => {
+                    const clickedZona = tr.dataset.vsZonaRow;
+                    if (AppState.vsSelectedZonaRow === clickedZona) {
+                        AppState.vsSelectedZonaRow = null;
+                        AppState.vsZonaFilter = 'ALL';
+                        document.getElementById('vs-filter-zona').value = 'ALL';
+                    } else {
+                        AppState.vsSelectedZonaRow = clickedZona;
+                        AppState.vsZonaFilter = clickedZona;
+                        document.getElementById('vs-filter-zona').value = clickedZona;
+                    }
+                    AppState.vsSelectedSucursal = null;
+                    renderVidaSaludTab();
+                });
+            });
+
             const sucSorted = [...filteredSucs].sort((a, b) => b.pctCumpAcum - a.pctCumpAcum);
+
+            if (AppState.vsSelectedSucursal && !sucSorted.some(s => s.sucursal === AppState.vsSelectedSucursal)) {
+                AppState.vsSelectedSucursal = null;
+            }
 
             if (sucSorted.length === 0) {
                 document.getElementById('vs-suc-tbody').innerHTML = `<tr><td colspan="11" class="py-8 text-center text-slate-400">No hay sucursales para la zona seleccionada.</td></tr>`;
                 document.getElementById('vs-suc-tfoot').innerHTML = '';
             } else {
-                document.getElementById('vs-suc-tbody').innerHTML = sucSorted.map(b => `
-                    <tr class="hover:bg-blue-50/40 dark:hover:bg-slate-800/70 transition-colors">
-                        <td class="py-3 px-3 text-center font-bold text-slate-900 dark:text-white">${b.sucursal}</td>
-                        <td class="py-3 px-3 text-center font-semibold text-slate-600 dark:text-slate-300">${b.zona}</td>
-                        <td class="py-3 px-3 text-center font-bold text-slate-800 dark:text-slate-100 tabular-nums">${formatInt(b.segVida)}</td>
-                        <td class="py-3 px-3 text-center font-bold text-slate-800 dark:text-slate-100 tabular-nums">${formatInt(b.segVidaBonif)}</td>
-                        <td class="py-3 px-3 text-center font-semibold text-slate-600 dark:text-slate-300 tabular-nums">${formatInt(b.vaMetaAcum)}</td>
-                        <td class="py-3 px-3 text-center font-bold text-sky-700 dark:text-sky-400 tabular-nums">${formatPct(b.vaPctCump)}</td>
-                        <td class="py-3 px-3 text-center font-bold text-slate-800 dark:text-slate-100 tabular-nums">${formatInt(b.segFa)}</td>
-                        <td class="py-3 px-3 text-center font-bold text-slate-800 dark:text-slate-100 tabular-nums">${formatInt(b.segEgra)}</td>
-                        <td class="py-3 px-3 text-center font-semibold text-slate-600 dark:text-slate-300 tabular-nums">${formatInt(b.saludMetaAcum)}</td>
-                        <td class="py-3 px-3 text-center font-bold text-indigo-700 dark:text-indigo-400 tabular-nums">${formatPct(b.saludPctCump)}</td>
-                        <td class="py-3 px-3 text-center font-extrabold text-emerald-700 dark:text-emerald-400 tabular-nums">${formatPct(b.pctCumpAcum)}</td>
-                    </tr>
-                `).join('');
+                document.getElementById('vs-suc-tbody').innerHTML = sucSorted.map(b => {
+                    const isSelected = AppState.vsSelectedSucursal === b.sucursal;
+                    const rowClass = isSelected
+                        ? 'bg-blue-100/90 dark:bg-blue-900/50 ring-2 ring-inset ring-blue-600 cursor-pointer transition-colors'
+                        : 'hover:bg-blue-50/40 dark:hover:bg-slate-800/70 cursor-pointer transition-colors';
+                    return `
+                        <tr data-vs-sucursal="${b.sucursal.replace(/"/g, '&quot;')}" class="vs-suc-row ${rowClass}">
+                            <td class="py-3 px-3 text-center font-bold text-slate-900 dark:text-white">${b.sucursal}${isSelected ? ' ✓' : ''}</td>
+                            <td class="py-3 px-3 text-center font-semibold text-slate-600 dark:text-slate-300">${b.zona}</td>
+                            <td class="py-3 px-3 text-center font-bold text-slate-800 dark:text-slate-100 tabular-nums">${formatInt(b.segVida)}</td>
+                            <td class="py-3 px-3 text-center font-bold text-slate-800 dark:text-slate-100 tabular-nums">${formatInt(b.segVidaBonif)}</td>
+                            <td class="py-3 px-3 text-center font-semibold text-slate-600 dark:text-slate-300 tabular-nums">${formatInt(b.vaMetaAcum)}</td>
+                            <td class="py-3 px-3 text-center font-bold text-sky-700 dark:text-sky-400 tabular-nums">${formatPct(b.vaPctCump)}</td>
+                            <td class="py-3 px-3 text-center font-bold text-slate-800 dark:text-slate-100 tabular-nums">${formatInt(b.segFa)}</td>
+                            <td class="py-3 px-3 text-center font-bold text-slate-800 dark:text-slate-100 tabular-nums">${formatInt(b.segEgra)}</td>
+                            <td class="py-3 px-3 text-center font-semibold text-slate-600 dark:text-slate-300 tabular-nums">${formatInt(b.saludMetaAcum)}</td>
+                            <td class="py-3 px-3 text-center font-bold text-indigo-700 dark:text-indigo-400 tabular-nums">${formatPct(b.saludPctCump)}</td>
+                            <td class="py-3 px-3 text-center font-extrabold text-emerald-700 dark:text-emerald-400 tabular-nums">${formatPct(b.pctCumpAcum)}</td>
+                        </tr>
+                    `;
+                }).join('');
 
                 const sVida = sucSorted.reduce((s, r) => s + r.segVida, 0);
                 const sBonif = sucSorted.reduce((s, r) => s + r.segVidaBonif, 0);
@@ -2436,6 +2704,33 @@
                         <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(sTotCump)}</td>
                     </tr>
                 `;
+
+                document.querySelectorAll('.vs-suc-row').forEach(tr => {
+                    tr.addEventListener('click', () => {
+                        const clickedSuc = tr.dataset.vsSucursal;
+                        AppState.vsSelectedSucursal = (AppState.vsSelectedSucursal === clickedSuc) ? null : clickedSuc;
+                        renderVidaSaludTab();
+                    });
+                });
+            }
+
+            const vsLecturaContainer = document.getElementById('vs-lectura-ejecutiva-content');
+            const vsTargetBadge = document.getElementById('vs-lectura-target-badge');
+            if (vsLecturaContainer && vsTargetBadge) {
+                if (sucSorted.length === 0) {
+                    vsTargetBadge.textContent = 'Sin datos';
+                    vsLecturaContainer.innerHTML = `<p class="text-slate-400">No hay sucursales disponibles para generar la lectura ejecutiva de Vida/Salud.</p>`;
+                } else if (AppState.vsSelectedSucursal) {
+                    const selectedObj = sucSorted.find(s => s.sucursal === AppState.vsSelectedSucursal);
+                    vsTargetBadge.textContent = `Sucursal Seleccionada: ${selectedObj.sucursal}`;
+                    vsLecturaContainer.innerHTML = buildLecturaEjecutivaVidaSaludSucursal(selectedObj);
+                } else {
+                    vsTargetBadge.textContent = zonaSel === 'ALL'
+                        ? `Tramos 100%, 110%, 120% y 150% (${sucSorted.length} sucursales)`
+                        : `Zona ${zonaSel} • Tramos 100%, 110%, 120% y 150%`;
+                    const listToShow = sucSorted.slice(0, 12);
+                    vsLecturaContainer.innerHTML = listToShow.map(s => buildLecturaEjecutivaVidaSaludSucursal(s)).join('');
+                }
             }
         }
 
@@ -2444,6 +2739,14 @@
            ========================================================================= */
         const META_CRUCE_CES = 45;
         const META_CRUCE_DESG = 70;
+        const META_CRUCE_AVSAV = 65;
+
+        function computeCruceAvSavPct(totalSegAvSav, trxOfertaAv, trxOfertaSav) {
+            const seg = Number(totalSegAvSav) || 0;
+            const denom = (Number(trxOfertaAv) || 0) + (Number(trxOfertaSav) || 0);
+            if (denom <= 0) return 0;
+            return (seg / denom) * 100;
+        }
 
         function aggregateEjecutivosByNombre(rows) {
             const map = new Map();
@@ -2463,7 +2766,11 @@
                         segDesg: 0,
                         trxDesg: 0,
                         segCes: 0,
-                        trxCes: 0
+                        trxCes: 0,
+                        totalSegAvSav: 0,
+                        trxOfertaAv: 0,
+                        trxOfertaSav: 0,
+                        trxOfertaAvSav: 0
                     });
                 }
                 const e = map.get(key);
@@ -2476,6 +2783,10 @@
                 e.trxDesg += r.trxDesg;
                 e.segCes += r.segCes;
                 e.trxCes += r.trxCes;
+                e.totalSegAvSav += (r.totalSegAvSav || 0);
+                e.trxOfertaAv += (r.trxOfertaAv || 0);
+                e.trxOfertaSav += (r.trxOfertaSav || 0);
+                e.trxOfertaAvSav += ((r.trxOfertaAv || 0) + (r.trxOfertaSav || 0));
             }
             return Array.from(map.values()).map(v => {
                 const cruceSegDesg = v.trxDesg > 0 ? (v.segDesg / v.trxDesg) * 100 : 0;
@@ -2483,9 +2794,17 @@
                 const cumpSegDesg = META_CRUCE_DESG > 0 ? (cruceSegDesg / META_CRUCE_DESG) * 100 : 0;
                 const cumpSegCes = META_CRUCE_CES > 0 ? (cruceSegCes / META_CRUCE_CES) * 100 : 0;
 
-                // Cálculo exacto de trx con seguro faltantes para lograr 100% de cumplimiento (meta):
-                // Al sumar k tarjetas/seguros (k >= 1), se suman +k seguros y +k transacciones:
-                // (seg + k) / (trx + k) >= metaRate  =>  k >= (metaRate * trx - seg) / (1 - metaRate)
+                const cruceAvSav = computeCruceAvSavPct(v.totalSegAvSav, v.trxOfertaAv, v.trxOfertaSav);
+
+                const targetAvSavRate = META_CRUCE_AVSAV / 100;
+                const faltantesAvSav = cruceAvSav >= META_CRUCE_AVSAV
+                    ? 0
+                    : Math.max(1, Math.ceil((targetAvSavRate * v.trxOfertaAvSav - v.totalSegAvSav) / (1 - targetAvSavRate)));
+
+                const nuevaTrxAvSav = v.trxOfertaAvSav + faltantesAvSav;
+                const nuevoSegAvSav = v.totalSegAvSav + faltantesAvSav;
+                const nuevoCruceAvSav = nuevaTrxAvSav > 0 ? (nuevoSegAvSav / nuevaTrxAvSav) * 100 : 0;
+
                 const metaRateCes = META_CRUCE_CES / 100;
                 const faltantesCes = cumpSegCes >= 100
                     ? 0
@@ -2513,6 +2832,11 @@
                     cruceSegCes,
                     cumpSegDesg,
                     cumpSegCes,
+                    cruceAvSav,
+                    faltantesAvSav,
+                    nuevaTrxAvSav,
+                    nuevoSegAvSav,
+                    nuevoCruceAvSav,
                     faltantesCes,
                     faltantesDesg,
                     nuevaTrxCes,
@@ -2527,6 +2851,23 @@
             });
         }
 
+        function buildLecturaEjecutivaAvSav(ejObj) {
+            if (!ejObj) return '';
+            const nombreDisplay = formatNombreTitleCase(ejObj.nombre);
+            if (ejObj.faltantesAvSav === 0) {
+                return `<div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200">
+                    <strong>"${nombreDisplay}</strong> ya alcanza o supera el <strong>65%</strong> de cruce AV+SAV con un <strong>${formatPct(ejObj.cruceAvSav)}</strong> (${formatInt(ejObj.totalSegAvSav)} seg. / ${formatInt(ejObj.trxOfertaAvSav)} trx.)."
+                </div>`;
+            }
+
+            const trxWord = ejObj.faltantesAvSav === 1 ? 'transacción' : 'transacciones';
+            return `<div class="p-3 rounded-lg bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-800">
+                <p class="text-xs sm:text-sm text-slate-900 dark:text-white">
+                    <strong>"${nombreDisplay}</strong> necesita realizar <strong>${formatInt(ejObj.faltantesAvSav)} ${trxWord}</strong> de AV+SAV para lograr el 65% de cruce (al sumar +${formatInt(ejObj.faltantesAvSav)} seg. y +${formatInt(ejObj.faltantesAvSav)} trx., pasa de ${formatInt(ejObj.totalSegAvSav)}/${formatInt(ejObj.trxOfertaAvSav)} a <strong>${formatInt(ejObj.nuevoSegAvSav)}/${formatInt(ejObj.nuevaTrxAvSav)} trx.</strong> = <strong>${formatPct(ejObj.nuevoCruceAvSav)}</strong>)."
+                </p>
+            </div>`;
+        }
+
         function buildLecturaEjecutivaForEjecutivo(ejObj) {
             if (!ejObj) return '';
             const nombreDisplay = formatNombreTitleCase(ejObj.nombre);
@@ -2536,87 +2877,28 @@
             const cesPlural = faltCes === 1 ? 'tarjeta' : 'tarjetas';
             const desgPlural = faltDesg === 1 ? 'tarjeta' : 'tarjetas';
 
-            let resumenConsolidado = '';
             if (faltCes === 0 && faltDesg === 0) {
-                resumenConsolidado = `<strong>"${nombreDisplay}</strong> ya cumple al 100% o más tanto en <strong>cruce seg. Ces. (${formatPct(ejObj.cumpSegCes)})</strong> como en <strong>cruce seg. Desg. (${formatPct(ejObj.cumpSegDesg)})</strong>."`;
-            } else if (faltCes > 0 && faltDesg > 0) {
-                resumenConsolidado = `<strong>"${nombreDisplay}</strong> necesita realizar <strong>${formatInt(faltCes)} ${cesPlural}</strong> (sumando +${formatInt(faltCes)} trx., total ${formatInt(ejObj.nuevaTrxCes)} trx.) para llegar al 100% en cruce seg. Ces. y <strong>${formatInt(faltDesg)} ${desgPlural}</strong> (sumando +${formatInt(faltDesg)} trx., total ${formatInt(ejObj.nuevaTrxDesg)} trx.) para llegar al 100% en cruce seg. desg."`;
-            } else if (faltCes > 0) {
-                resumenConsolidado = `<strong>"${nombreDisplay}</strong> necesita realizar <strong>${formatInt(faltCes)} ${cesPlural}</strong> (sumando +${formatInt(faltCes)} trx., total ${formatInt(ejObj.nuevaTrxCes)} trx.) para llegar al 100% en cruce seg. Ces. (ya cumple al ${formatPct(ejObj.cumpSegDesg)} en cruce seg. desg.)."`;
-            } else {
-                resumenConsolidado = `<strong>"${nombreDisplay}</strong> necesita realizar <strong>${formatInt(faltDesg)} ${desgPlural}</strong> (sumando +${formatInt(faltDesg)} trx., total ${formatInt(ejObj.nuevaTrxDesg)} trx.) para llegar al 100% en cruce seg. desg. (ya cumple al ${formatPct(ejObj.cumpSegCes)} en cruce seg. Ces.)."`;
+                return `
+                    <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1">
+                        <p class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">${nombreDisplay}</p>
+                        <p class="text-xs sm:text-sm text-slate-800 dark:text-slate-100">Ya cumple al 100% o más tanto en <strong>cruce seg. Ces.</strong> (${formatPct(ejObj.cumpSegCes)}) como en <strong>cruce seg. desg.</strong> (${formatPct(ejObj.cumpSegDesg)}).</p>
+                    </div>
+                `;
             }
 
-            const bloqueCesantia = faltCes === 0
-                ? `<div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
-                    <div class="flex items-center justify-between gap-2 mb-1">
-                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-                            Cruce Seg. Cesantía (Meta 45%)
-                        </span>
-                        <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 tabular-nums">
-                            Cump: ${formatPct(ejObj.cumpSegCes)} • Meta Lograda
-                        </span>
-                    </div>
-                    <p class="text-xs text-slate-700 dark:text-slate-200">
-                        <strong>${nombreDisplay}</strong> ya alcanzó el 100% de cumplimiento en <strong>Cruce Seg. Ces.</strong> con un cruce actual de <strong>${formatPct(ejObj.cruceSegCes)}</strong> (${formatInt(ejObj.segCes)} seg. / ${formatInt(ejObj.trxCes)} trx.).
-                    </p>
-                </div>`
-                : `<div class="p-3 rounded-lg bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/80">
-                    <div class="flex items-center justify-between gap-2 mb-1">
-                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-400">
-                            Cruce Seg. Cesantía (Meta 45%)
-                        </span>
-                        <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-900/60 text-amber-900 dark:text-amber-300 tabular-nums">
-                            Cump actual: ${formatPct(ejObj.cumpSegCes)} • +${formatInt(faltCes)} seg. / +${formatInt(faltCes)} trx.
-                        </span>
-                    </div>
-                    <p class="text-xs text-slate-800 dark:text-slate-100">
-                        <strong>${nombreDisplay}</strong> debe realizar <strong>${formatInt(faltCes)} ${cesPlural} con seguro de cesantía</strong> (sumando +${formatInt(faltCes)} seg. y +${formatInt(faltCes)} trx., pasando de ${formatInt(ejObj.segCes)}/${formatInt(ejObj.trxCes)} a <strong>${formatInt(ejObj.nuevoSegCes)}/${formatInt(ejObj.nuevaTrxCes)} trx.</strong>) para alcanzar el <strong>100% de cumplimiento</strong> (cruce proyectado: <strong>${formatPct(ejObj.nuevoCruceCes)}</strong> | cump. proyectado: <strong>${formatPct(ejObj.nuevoCumpCes)}</strong>).
-                    </p>
-                </div>`;
+            const lineaCes = faltCes > 0
+                ? `<p class="text-xs sm:text-sm text-slate-800 dark:text-slate-100">Necesita realizar <strong>${formatInt(faltCes)} ${cesPlural}</strong> (sumando +${formatInt(faltCes)} trx., total ${formatInt(ejObj.nuevaTrxCes)} trx.) para llegar al 100% en <strong>cruce seg. Ces.</strong></p>`
+                : `<p class="text-xs sm:text-sm text-slate-800 dark:text-slate-100">Ya cumple al <strong>${formatPct(ejObj.cumpSegCes)}</strong> en <strong>cruce seg. Ces.</strong></p>`;
 
-            const bloqueDesgravamen = faltDesg === 0
-                ? `<div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
-                    <div class="flex items-center justify-between gap-2 mb-1">
-                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-                            Cruce Seg. Desgravamen (Meta 70%)
-                        </span>
-                        <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 tabular-nums">
-                            Cump: ${formatPct(ejObj.cumpSegDesg)} • Meta Lograda
-                        </span>
-                    </div>
-                    <p class="text-xs text-slate-700 dark:text-slate-200">
-                        <strong>${nombreDisplay}</strong> ya alcanzó el 100% de cumplimiento en <strong>Cruce Seg. Desg.</strong> con un cruce actual de <strong>${formatPct(ejObj.cruceSegDesg)}</strong> (${formatInt(ejObj.segDesg)} seg. / ${formatInt(ejObj.trxDesg)} trx.).
-                    </p>
-                </div>`
-                : `<div class="p-3 rounded-lg bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/80">
-                    <div class="flex items-center justify-between gap-2 mb-1">
-                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-800 dark:text-sky-400">
-                            Cruce Seg. Desgravamen (Meta 70%)
-                        </span>
-                        <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-sky-100 dark:bg-sky-900/60 text-sky-900 dark:text-sky-300 tabular-nums">
-                            Cump actual: ${formatPct(ejObj.cumpSegDesg)} • +${formatInt(faltDesg)} seg. / +${formatInt(faltDesg)} trx.
-                        </span>
-                    </div>
-                    <p class="text-xs text-slate-800 dark:text-slate-100">
-                        <strong>${nombreDisplay}</strong> debe realizar <strong>${formatInt(faltDesg)} ${desgPlural} con seguro de desgravamen</strong> (sumando +${formatInt(faltDesg)} seg. y +${formatInt(faltDesg)} trx., pasando de ${formatInt(ejObj.segDesg)}/${formatInt(ejObj.trxDesg)} a <strong>${formatInt(ejObj.nuevoSegDesg)}/${formatInt(ejObj.nuevaTrxDesg)} trx.</strong>) para alcanzar el <strong>100% de cumplimiento</strong> (cruce proyectado: <strong>${formatPct(ejObj.nuevoCruceDesg)}</strong> | cump. proyectado: <strong>${formatPct(ejObj.nuevoCumpDesg)}</strong>).
-                    </p>
-                </div>`;
+            const lineaDesg = faltDesg > 0
+                ? `<p class="text-xs sm:text-sm text-slate-800 dark:text-slate-100">Necesita realizar <strong>${formatInt(faltDesg)} ${desgPlural}</strong> (sumando +${formatInt(faltDesg)} trx., total ${formatInt(ejObj.nuevaTrxDesg)} trx.) para llegar al 100% en <strong>cruce seg. desg.</strong></p>`
+                : `<p class="text-xs sm:text-sm text-slate-800 dark:text-slate-100">Ya cumple al <strong>${formatPct(ejObj.cumpSegDesg)}</strong> en <strong>cruce seg. desg.</strong></p>`;
 
             return `
-                <div class="p-3.5 sm:p-4 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <p class="text-xs sm:text-sm text-slate-900 dark:text-white">
-                            ${resumenConsolidado}
-                        </p>
-                        <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                            Sucursal: ${ejObj.sucursal}
-                        </span>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1">
-                        ${bloqueCesantia}
-                        ${bloqueDesgravamen}
-                    </div>
+                <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1">
+                    <p class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">${nombreDisplay}</p>
+                    ${lineaCes}
+                    ${lineaDesg}
                 </div>
             `;
         }
@@ -2646,7 +2928,8 @@
         function updateEjecSortIndicators() {
             const keys = [
                 'nombre', 'sucursal', 'segVida', 'segSaludFa', 'segVidaBonif',
-                'segEgra', 'cruceSegDesg', 'cumpSegDesg', 'cruceSegCes', 'cumpSegCes'
+                'segEgra', 'cruceSegDesg', 'cumpSegDesg', 'cruceSegCes', 'cumpSegCes',
+                'cruceAvSav'
             ];
             const { key, dir } = AppState.ejecSort || {};
             keys.forEach(k => {
@@ -2700,12 +2983,90 @@
                 cb.addEventListener('change', () => {
                     const checkedVals = Array.from(listContainer.querySelectorAll('.ej-cargo-checkbox:checked')).map(i => i.value);
                     AppState.ejecFilters.cargos = checkedVals;
-                    updateCargoDropdownLabel();
+                    populateEjecFilters();
                     renderEjecutivosTab();
                 });
             });
 
             updateCargoDropdownLabel();
+        }
+
+        function updateEjecutivoDropdownLabel(totalAvailableCount = 0) {
+            const labelEl = document.getElementById('ej-ejecutivo-dropdown-label');
+            if (!labelEl) return;
+            const selected = AppState.ejecFilters.ejecutivos || [];
+            if (selected.length === 0) {
+                labelEl.textContent = 'Todos los Ejecutivos';
+            } else if (totalAvailableCount > 0 && selected.length === totalAvailableCount) {
+                labelEl.textContent = `Todos (${selected.length})`;
+            } else if (selected.length === 1) {
+                labelEl.textContent = selected[0];
+            } else {
+                labelEl.textContent = `${selected.length} ejecutivos seleccionados`;
+            }
+        }
+
+        function renderEjecutivoOptionsList(availableEjecutivos) {
+            const listContainer = document.getElementById('ej-ejecutivo-options-list');
+            if (!listContainer) return;
+
+            if (availableEjecutivos.length === 0) {
+                listContainer.innerHTML = `<p class="px-2 py-1.5 text-xs text-slate-400">Sin ejecutivos disponibles</p>`;
+                updateEjecutivoDropdownLabel(0);
+                return;
+            }
+
+            const selectedSet = new Set(AppState.ejecFilters.ejecutivos || []);
+            const allChecked = availableEjecutivos.length > 0 && availableEjecutivos.every(n => selectedSet.has(n));
+            const someChecked = availableEjecutivos.some(n => selectedSet.has(n)) && !allChecked;
+
+            const selectAllHtml = `
+                <label class="flex items-center gap-2 px-2.5 py-1.5 rounded bg-slate-100/80 dark:bg-slate-700/50 hover:bg-slate-200/80 dark:hover:bg-slate-700 cursor-pointer text-xs font-bold text-[#0b2545] dark:text-sky-300 border-b border-slate-200 dark:border-slate-700 mb-1">
+                    <input type="checkbox" id="ej-ejecutivo-select-all" ${allChecked ? 'checked' : ''} class="rounded border-slate-300 dark:border-slate-600 text-[#0b2545] focus:ring-[#0b2545]">
+                    <span>Seleccionar todos (${availableEjecutivos.length})</span>
+                </label>
+            `;
+
+            const itemsHtml = availableEjecutivos.map(nombre => {
+                const checked = selectedSet.has(nombre) ? 'checked' : '';
+                return `
+                    <label class="flex items-center gap-2 px-2.5 py-1.5 rounded hover:bg-slate-100 dark:hover:bg-slate-700/70 cursor-pointer text-xs font-medium text-slate-800 dark:text-slate-100">
+                        <input type="checkbox" value="${nombre.replace(/"/g, '&quot;')}" ${checked} class="ej-ejecutivo-checkbox rounded border-slate-300 dark:border-slate-600 text-[#0b2545] focus:ring-[#0b2545]">
+                        <span class="truncate">${nombre}</span>
+                    </label>
+                `;
+            }).join('');
+
+            listContainer.innerHTML = selectAllHtml + itemsHtml;
+
+            const selectAllCb = document.getElementById('ej-ejecutivo-select-all');
+            if (selectAllCb) {
+                selectAllCb.indeterminate = someChecked;
+                selectAllCb.addEventListener('change', () => {
+                    AppState.ejecFilters.ejecutivos = selectAllCb.checked ? [...availableEjecutivos] : [];
+                    AppState.selectedEjecKey = null;
+                    renderEjecutivoOptionsList(availableEjecutivos);
+                    renderEjecutivosTab();
+                });
+            }
+
+            listContainer.querySelectorAll('.ej-ejecutivo-checkbox').forEach(cb => {
+                cb.addEventListener('change', () => {
+                    const checkedVals = Array.from(listContainer.querySelectorAll('.ej-ejecutivo-checkbox:checked')).map(i => i.value);
+                    AppState.ejecFilters.ejecutivos = checkedVals;
+                    AppState.selectedEjecKey = null;
+                    const nowAll = availableEjecutivos.length > 0 && availableEjecutivos.every(n => checkedVals.includes(n));
+                    const nowSome = availableEjecutivos.some(n => checkedVals.includes(n)) && !nowAll;
+                    if (selectAllCb) {
+                        selectAllCb.checked = nowAll;
+                        selectAllCb.indeterminate = nowSome;
+                    }
+                    updateEjecutivoDropdownLabel(availableEjecutivos.length);
+                    renderEjecutivosTab();
+                });
+            });
+
+            updateEjecutivoDropdownLabel(availableEjecutivos.length);
         }
 
         function populateEjecFilters() {
@@ -2729,18 +3090,26 @@
             const cargos = [...new Set(byZonaAndSuc.map(r => r.cargo).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
             AppState.ejecFilters.cargos = (AppState.ejecFilters.cargos || []).filter(c => cargos.includes(c));
             renderCargoOptionsList(cargos);
+
+            const cargoSet = new Set(AppState.ejecFilters.cargos || []);
+            const byCargo = byZonaAndSuc.filter(r => cargoSet.size === 0 || cargoSet.has(r.cargo));
+            const ejecutivos = [...new Set(byCargo.map(r => r.nombre).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
+            AppState.ejecFilters.ejecutivos = (AppState.ejecFilters.ejecutivos || []).filter(n => ejecutivos.includes(n));
+            renderEjecutivoOptionsList(ejecutivos);
         }
 
         function renderEjecutivosTab() {
             renderPeriodAcrossAllTabs();
             updateEjecSortIndicators();
-            const { zona, sucursal, cargos } = AppState.ejecFilters;
+            const { zona, sucursal, cargos, ejecutivos } = AppState.ejecFilters;
             const cargoSet = new Set(cargos || []);
+            const ejSet = new Set(ejecutivos || []);
 
             const filteredRaw = AppState.ejecRows.filter(r =>
                 (zona === 'ALL' || r.zona === zona) &&
                 (sucursal === 'ALL' || r.sucursal === sucursal) &&
-                (cargoSet.size === 0 || cargoSet.has(r.cargo))
+                (cargoSet.size === 0 || cargoSet.has(r.cargo)) &&
+                (ejSet.size === 0 || ejSet.has(r.nombre))
             );
 
             const aggregated = aggregateEjecutivosByNombre(filteredRaw);
@@ -2751,8 +3120,9 @@
             }
 
             const cargoSummary = cargoSet.size === 0 ? 'TODOS' : Array.from(cargoSet).join(', ');
+            const ejSummary = ejSet.size === 0 ? 'TODOS' : Array.from(ejSet).join(', ');
             document.getElementById('ej-header-zona-sucursal').textContent =
-                `Zona: ${zona === 'ALL' ? 'TODAS' : zona} | Sucursal: ${sucursal === 'ALL' ? 'TODAS' : sucursal} | Cargo: ${cargoSummary}`;
+                `Zona: ${zona === 'ALL' ? 'TODAS' : zona} | Sucursal: ${sucursal === 'ALL' ? 'TODAS' : sucursal} | Cargo: ${cargoSummary} | Ejecutivo: ${ejSummary}`;
             document.getElementById('ej-header-rows-count').textContent = `${formatInt(list.length)} ejecutivos`;
 
             const totVida = list.reduce((s, v) => s + v.segVida, 0);
@@ -2770,6 +3140,11 @@
             const cruceCesTr = totTrxCes > 0 ? (totSegCes / totTrxCes) * 100 : 0;
             const totCumpCes = META_CRUCE_CES > 0 ? (cruceCesTr / META_CRUCE_CES) * 100 : 0;
 
+            const totSegAvSav = list.reduce((s, v) => s + v.totalSegAvSav, 0);
+            const totTrxOfertaAv = list.reduce((s, v) => s + v.trxOfertaAv, 0);
+            const totTrxOfertaSav = list.reduce((s, v) => s + v.trxOfertaSav, 0);
+            const cruceAvSavTotal = computeCruceAvSavPct(totSegAvSav, totTrxOfertaAv, totTrxOfertaSav);
+
             document.getElementById('ej-hdr-vida').textContent = formatInt(totVida);
             document.getElementById('ej-hdr-fa').textContent = formatInt(totFa);
             document.getElementById('ej-hdr-bonif').textContent = formatInt(totBonif);
@@ -2779,65 +3154,79 @@
 
             const ejLecturaContainer = document.getElementById('ej-lectura-ejecutiva-content');
             const ejTargetBadge = document.getElementById('ej-lectura-target-badge');
+            const avSavLecturaContainer = document.getElementById('ej-lectura-avsav-content');
+            const avSavTargetBadge = document.getElementById('ej-avsav-target-badge');
 
             if (list.length === 0) {
                 ['ej-kpi1', 'ej-kpi2', 'ej-kpi3', 'ej-kpi4'].forEach(p => {
-                    document.getElementById(`${p}-nombre`).textContent = 'Sin datos';
+                    document.getElementById(`${p}-nombre`).textContent = 'Aun sin venta';
                     document.getElementById(`${p}-sucursal`).textContent = 'Sucursal: -';
                     document.getElementById(`${p}-detail`).textContent = '0 | Part: 0.0%';
                 });
-                document.getElementById('ej-kpi5-nombre').textContent = 'Sin datos';
+                document.getElementById('ej-kpi5-nombre').textContent = 'Aun sin venta';
                 document.getElementById('ej-kpi5-sucursal').textContent = 'Sucursal: -';
                 document.getElementById('ej-kpi5-detail').textContent = 'Cruce Seg. Ces.: 0.0% | Cump (Meta 45%): 0.0%';
 
-                document.getElementById('ej-kpi6-nombre').textContent = 'Sin datos';
+                document.getElementById('ej-kpi6-nombre').textContent = 'Aun sin venta';
                 document.getElementById('ej-kpi6-sucursal').textContent = 'Sucursal: -';
                 document.getElementById('ej-kpi6-detail').textContent = 'Cruce Seg. Desg.: 0.0% | Cump (Meta 70%): 0.0%';
 
-                document.getElementById('ej-table-tbody').innerHTML = `<tr><td colspan="10" class="py-8 text-center text-slate-400">No hay registros de ejecutivos para los filtros seleccionados.</td></tr>`;
+                document.getElementById('ej-kpi7-nombre').textContent = 'Aun sin venta';
+                document.getElementById('ej-kpi7-sucursal').textContent = 'Sucursal: -';
+                document.getElementById('ej-kpi7-detail').textContent = '% Cruce AV/SAV: 0.0% | Seg: 0 / Trx: 0';
+
+                document.getElementById('ej-table-tbody').innerHTML = `<tr><td colspan="11" class="py-8 text-center text-slate-400">No hay registros de ejecutivos para los filtros seleccionados.</td></tr>`;
                 document.getElementById('ej-table-tfoot').innerHTML = '';
 
                 if (ejTargetBadge) ejTargetBadge.textContent = 'Sin datos';
                 if (ejLecturaContainer) {
                     ejLecturaContainer.innerHTML = `<p class="text-slate-400">No hay ejecutivos disponibles para generar el mensaje ejecutivo.</p>`;
                 }
+                if (avSavTargetBadge) avSavTargetBadge.textContent = 'Sin datos';
+                if (avSavLecturaContainer) {
+                    avSavLecturaContainer.innerHTML = `<p class="text-slate-400">No hay ejecutivos disponibles para generar la lectura ejecutiva de AV+SAV.</p>`;
+                }
                 return;
             }
 
             const k1 = [...list].sort((a, b) => b.segVida - a.segVida)[0];
             const k1Pct = totVida > 0 ? (k1.segVida / totVida) * 100 : 0;
-            document.getElementById('ej-kpi1-nombre').textContent = k1.nombre;
+            document.getElementById('ej-kpi1-nombre').textContent = k1.segVida === 0 ? 'Aun sin venta' : k1.nombre;
             document.getElementById('ej-kpi1-sucursal').textContent = `Sucursal: ${k1.sucursal}`;
             document.getElementById('ej-kpi1-detail').textContent = `Seg. Vida: ${formatInt(k1.segVida)} | Part: ${formatPct(k1Pct)}`;
 
             const k2 = [...list].sort((a, b) => b.segSaludFa - a.segSaludFa)[0];
             const k2Pct = totFa > 0 ? (k2.segSaludFa / totFa) * 100 : 0;
-            document.getElementById('ej-kpi2-nombre').textContent = k2.nombre;
+            document.getElementById('ej-kpi2-nombre').textContent = k2.segSaludFa === 0 ? 'Aun sin venta' : k2.nombre;
             document.getElementById('ej-kpi2-sucursal').textContent = `Sucursal: ${k2.sucursal}`;
             document.getElementById('ej-kpi2-detail').textContent = `Seg. Salud FA: ${formatInt(k2.segSaludFa)} | Part: ${formatPct(k2Pct)}`;
 
             const k3 = [...list].sort((a, b) => b.segVidaBonif - a.segVidaBonif)[0];
             const k3Pct = totBonif > 0 ? (k3.segVidaBonif / totBonif) * 100 : 0;
-            document.getElementById('ej-kpi3-nombre').textContent = k3.nombre;
+            document.getElementById('ej-kpi3-nombre').textContent = k3.segVidaBonif === 0 ? 'Aun sin venta' : k3.nombre;
             document.getElementById('ej-kpi3-sucursal').textContent = `Sucursal: ${k3.sucursal}`;
             document.getElementById('ej-kpi3-detail').textContent = `Seg. Vida Bonificacin: ${formatInt(k3.segVidaBonif)} | Part: ${formatPct(k3Pct)}`;
 
             const k4 = [...list].sort((a, b) => b.segEgra - a.segEgra)[0];
             const k4Pct = totEgra > 0 ? (k4.segEgra / totEgra) * 100 : 0;
-            document.getElementById('ej-kpi4-nombre').textContent = k4.nombre;
+            document.getElementById('ej-kpi4-nombre').textContent = k4.segEgra === 0 ? 'Aun sin venta' : k4.nombre;
             document.getElementById('ej-kpi4-sucursal').textContent = `Sucursal: ${k4.sucursal}`;
             document.getElementById('ej-kpi4-detail').textContent = `Seg. EGRA: ${formatInt(k4.segEgra)} | Part: ${formatPct(k4Pct)}`;
 
-            // Fila 2 KPIs: Mejor Cruce Cesantía y Mejor Cruce Desgravamen
             const k5 = [...list].sort((a, b) => b.cruceSegCes - a.cruceSegCes)[0];
-            document.getElementById('ej-kpi5-nombre').textContent = k5.nombre;
+            document.getElementById('ej-kpi5-nombre').textContent = k5.cruceSegCes === 0 ? 'Aun sin venta' : k5.nombre;
             document.getElementById('ej-kpi5-sucursal').textContent = `Sucursal: ${k5.sucursal}`;
             document.getElementById('ej-kpi5-detail').textContent = `Cruce Seg. Ces.: ${formatPct(k5.cruceSegCes)} | Cump (Meta 45%): ${formatPct(k5.cumpSegCes)}`;
 
             const k6 = [...list].sort((a, b) => b.cruceSegDesg - a.cruceSegDesg)[0];
-            document.getElementById('ej-kpi6-nombre').textContent = k6.nombre;
+            document.getElementById('ej-kpi6-nombre').textContent = k6.cruceSegDesg === 0 ? 'Aun sin venta' : k6.nombre;
             document.getElementById('ej-kpi6-sucursal').textContent = `Sucursal: ${k6.sucursal}`;
             document.getElementById('ej-kpi6-detail').textContent = `Cruce Seg. Desg.: ${formatPct(k6.cruceSegDesg)} | Cump (Meta 70%): ${formatPct(k6.cumpSegDesg)}`;
+
+            const k7 = [...list].sort((a, b) => b.cruceAvSav - a.cruceAvSav)[0];
+            document.getElementById('ej-kpi7-nombre').textContent = k7.cruceAvSav === 0 ? 'Aun sin venta' : k7.nombre;
+            document.getElementById('ej-kpi7-sucursal').textContent = `Sucursal: ${k7.sucursal}`;
+            document.getElementById('ej-kpi7-detail').textContent = `% Cruce AV/SAV: ${formatPct(k7.cruceAvSav)} | Seg: ${formatInt(k7.totalSegAvSav)} / Trx: ${formatInt(k7.trxOfertaAv + k7.trxOfertaSav)}`;
 
             document.getElementById('ej-table-tbody').innerHTML = list.map(v => {
                 const isSelected = AppState.selectedEjecKey === v.key;
@@ -2850,6 +3239,9 @@
                 const cumpCesColor = v.cumpSegCes >= 100
                     ? 'text-emerald-700 dark:text-emerald-400 font-extrabold'
                     : 'text-slate-800 dark:text-slate-200 font-semibold';
+                const avSavColor = v.cruceAvSav >= META_CRUCE_AVSAV
+                    ? 'text-emerald-700 dark:text-emerald-400 font-extrabold'
+                    : 'text-teal-700 dark:text-teal-400 font-bold';
 
                 return `
                     <tr data-ej-key="${v.key.replace(/"/g, '&quot;')}" class="ej-data-row ${rowClass}">
@@ -2863,6 +3255,7 @@
                         <td class="py-3 px-3 text-center tabular-nums ${cumpDesgColor}">${formatPct(v.cumpSegDesg)}</td>
                         <td class="py-3 px-3 text-center font-bold text-amber-700 dark:text-amber-400 tabular-nums">${formatPct(v.cruceSegCes)}</td>
                         <td class="py-3 px-3 text-center tabular-nums ${cumpCesColor}">${formatPct(v.cumpSegCes)}</td>
+                        <td class="py-3 px-3 text-center tabular-nums ${avSavColor}">${formatPct(v.cruceAvSav)}</td>
                     </tr>
                 `;
             }).join('');
@@ -2879,6 +3272,7 @@
                     <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(totCumpDesg)}</td>
                     <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(cruceCesTr)}</td>
                     <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(totCumpCes)}</td>
+                    <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(cruceAvSavTotal)}</td>
                 </tr>
             `;
 
@@ -2890,12 +3284,18 @@
                 });
             });
 
-            // Renderizado del mensaje ejecutivo dinámico según selección en tabla "Detalle Ejecutivos"
             if (ejLecturaContainer && ejTargetBadge) {
                 if (AppState.selectedEjecKey) {
                     const selectedEjObj = list.find(v => v.key === AppState.selectedEjecKey);
                     ejTargetBadge.textContent = `Ejecutivo Seleccionado: ${formatNombreTitleCase(selectedEjObj.nombre)}`;
                     ejLecturaContainer.innerHTML = buildLecturaEjecutivaForEjecutivo(selectedEjObj);
+                } else if (ejSet.size === 1) {
+                    const soloNombre = Array.from(ejSet)[0];
+                    ejTargetBadge.textContent = `Ejecutivo: ${formatNombreTitleCase(soloNombre)}`;
+                    ejLecturaContainer.innerHTML = list.map(v => buildLecturaEjecutivaForEjecutivo(v)).join('');
+                } else if (ejSet.size > 1) {
+                    ejTargetBadge.textContent = `${ejSet.size} Ejecutivos Seleccionados`;
+                    ejLecturaContainer.innerHTML = list.map(v => buildLecturaEjecutivaForEjecutivo(v)).join('');
                 } else {
                     const contextLabel = sucursal !== 'ALL'
                         ? `Sucursal ${sucursal} • Selecciona un ejecutivo`
@@ -2906,6 +3306,28 @@
                         .sort((a, b) => (a.cumpSegCes + a.cumpSegDesg) - (b.cumpSegCes + b.cumpSegDesg));
                     const displayList = (underMeta.length > 0 ? underMeta : list).slice(0, 10);
                     ejLecturaContainer.innerHTML = displayList.map(v => buildLecturaEjecutivaForEjecutivo(v)).join('');
+                }
+            }
+
+            if (avSavLecturaContainer && avSavTargetBadge) {
+                if (AppState.selectedEjecKey) {
+                    const selectedEjObj = list.find(v => v.key === AppState.selectedEjecKey);
+                    avSavTargetBadge.textContent = `${formatNombreTitleCase(selectedEjObj.nombre)} • Meta 65% AV+SAV`;
+                    avSavLecturaContainer.innerHTML = buildLecturaEjecutivaAvSav(selectedEjObj);
+                } else if (ejSet.size === 1) {
+                    const soloNombre = Array.from(ejSet)[0];
+                    avSavTargetBadge.textContent = `${formatNombreTitleCase(soloNombre)} • Meta 65% AV+SAV`;
+                    avSavLecturaContainer.innerHTML = list.map(v => buildLecturaEjecutivaAvSav(v)).join('');
+                } else if (ejSet.size > 1) {
+                    avSavTargetBadge.textContent = `${ejSet.size} Ejecutivos • Meta 65% AV+SAV`;
+                    avSavLecturaContainer.innerHTML = list.map(v => buildLecturaEjecutivaAvSav(v)).join('');
+                } else {
+                    avSavTargetBadge.textContent = `Meta Cruce AV+SAV: 65% (${list.length} ejecutivos)`;
+                    const below65 = [...list]
+                        .filter(v => v.cruceAvSav < META_CRUCE_AVSAV)
+                        .sort((a, b) => a.cruceAvSav - b.cruceAvSav);
+                    const listAvSav = (below65.length > 0 ? below65 : list).slice(0, 12);
+                    avSavLecturaContainer.innerHTML = listAvSav.map(v => buildLecturaEjecutivaAvSav(v)).join('');
                 }
             }
         }
@@ -3021,14 +3443,16 @@
                 if (files && files[0]) processExcelFile(files[0]);
             });
 
-            // Eventos Pestaña 1: Cuadro de Mando
+            // Eventos Pestaña 1: Panel Integral
             document.getElementById('cm-filter-zona').addEventListener('change', (e) => {
                 AppState.cmZonaFilter = e.target.value;
+                AppState.cmSelectedZonaRow = e.target.value === 'ALL' ? null : e.target.value;
                 AppState.selectedSucursal = null;
                 renderCuadroMandoTab();
             });
             document.getElementById('cm-btn-clear-filter').addEventListener('click', () => {
                 AppState.cmZonaFilter = 'ALL';
+                AppState.cmSelectedZonaRow = null;
                 AppState.selectedSucursal = null;
                 document.getElementById('cm-filter-zona').value = 'ALL';
                 renderCuadroMandoTab();
@@ -3037,10 +3461,14 @@
             // Eventos Pestaña 2: Vida/Salud
             document.getElementById('vs-filter-zona').addEventListener('change', (e) => {
                 AppState.vsZonaFilter = e.target.value;
+                AppState.vsSelectedZonaRow = e.target.value === 'ALL' ? null : e.target.value;
+                AppState.vsSelectedSucursal = null;
                 renderVidaSaludTab();
             });
             document.getElementById('vs-btn-clear-filter').addEventListener('click', () => {
                 AppState.vsZonaFilter = 'ALL';
+                AppState.vsSelectedZonaRow = null;
+                AppState.vsSelectedSucursal = null;
                 document.getElementById('vs-filter-zona').value = 'ALL';
                 renderVidaSaludTab();
             });
@@ -3050,6 +3478,7 @@
                 AppState.ejecFilters.zona = e.target.value;
                 AppState.ejecFilters.sucursal = 'ALL';
                 AppState.ejecFilters.cargos = [];
+                AppState.ejecFilters.ejecutivos = [];
                 AppState.selectedEjecKey = null;
                 populateEjecFilters();
                 renderEjecutivosTab();
@@ -3057,6 +3486,7 @@
             document.getElementById('ej-filter-sucursal').addEventListener('change', (e) => {
                 AppState.ejecFilters.sucursal = e.target.value;
                 AppState.ejecFilters.cargos = [];
+                AppState.ejecFilters.ejecutivos = [];
                 AppState.selectedEjecKey = null;
                 populateEjecFilters();
                 renderEjecutivosTab();
@@ -3071,6 +3501,25 @@
                 const isHidden = cargoMenu.classList.contains('hidden');
                 cargoMenu.classList.toggle('hidden', !isHidden);
                 cargoBtn.setAttribute('aria-expanded', String(isHidden));
+                const ejMenu = document.getElementById('ej-ejecutivo-dropdown-menu');
+                const ejBtn = document.getElementById('ej-ejecutivo-dropdown-btn');
+                if (ejMenu && ejBtn) {
+                    ejMenu.classList.add('hidden');
+                    ejBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            const ejBtn = document.getElementById('ej-ejecutivo-dropdown-btn');
+            const ejMenu = document.getElementById('ej-ejecutivo-dropdown-menu');
+            const ejWrapper = document.getElementById('ej-ejecutivo-multiselect-wrapper');
+
+            ejBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isHidden = ejMenu.classList.contains('hidden');
+                ejMenu.classList.toggle('hidden', !isHidden);
+                ejBtn.setAttribute('aria-expanded', String(isHidden));
+                cargoMenu.classList.add('hidden');
+                cargoBtn.setAttribute('aria-expanded', 'false');
             });
 
             document.addEventListener('click', (e) => {
@@ -3078,10 +3527,14 @@
                     cargoMenu.classList.add('hidden');
                     cargoBtn.setAttribute('aria-expanded', 'false');
                 }
+                if (ejWrapper && !ejWrapper.contains(e.target)) {
+                    ejMenu.classList.add('hidden');
+                    ejBtn.setAttribute('aria-expanded', 'false');
+                }
             });
 
             document.getElementById('ej-btn-clear-filter').addEventListener('click', () => {
-                AppState.ejecFilters = { zona: 'ALL', sucursal: 'ALL', cargos: [] };
+                AppState.ejecFilters = { zona: 'ALL', sucursal: 'ALL', cargos: [], ejecutivos: [] };
                 AppState.ejecSort = { key: null, dir: 'desc', type: 'number' };
                 AppState.selectedEjecKey = null;
                 populateEjecFilters();

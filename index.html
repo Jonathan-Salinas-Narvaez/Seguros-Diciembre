@@ -775,9 +775,9 @@
                 </div>
             </section>
 
-            <!-- Filtros Zona, Sucursal, Por Cargo (Multiselección) y Ejecutivo (Multiselección) -->
+            <!-- Filtros Zona, Sucursal, Por Cargo (Multiselección), Ejecutivo (Multiselección) y Actividad TRX -->
             <section class="bg-white dark:bg-slate-900 rounded-lg p-3.5 sm:p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
                     <div>
                         <label for="ej-filter-zona" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">ZONA</label>
                         <select id="ej-filter-zona" class="w-full min-h-[42px] rounded-md border-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-medium text-xs sm:text-sm px-3 py-2 leading-normal focus:outline-none focus:ring-2 focus:ring-[#0b2545]">
@@ -816,6 +816,14 @@
                         <div id="ej-ejecutivo-dropdown-menu" class="hidden absolute left-0 right-0 mt-1.5 z-30 bg-white dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-700 rounded-lg shadow-lg max-h-64 overflow-y-auto p-2 space-y-1">
                             <div id="ej-ejecutivo-options-list" class="space-y-1"></div>
                         </div>
+                    </div>
+
+                    <div>
+                        <label for="ej-filter-trx" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">ACTIVIDAD TRX</label>
+                        <select id="ej-filter-trx" class="w-full min-h-[42px] rounded-md border-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-medium text-xs sm:text-sm px-3 py-2 leading-normal focus:outline-none focus:ring-2 focus:ring-[#0b2545]">
+                            <option value="WITH_TRX" selected>Con ≥ 1 TRX</option>
+                            <option value="ALL">Todos (incluye 0 TRX)</option>
+                        </select>
                     </div>
 
                     <div>
@@ -1218,7 +1226,7 @@
 
             // Pestaña 3: Detalle Ejecutivos (Detalle Ejec CCSS)
             ejecRows: [],
-            ejecFilters: { zona: 'ALL', sucursal: 'ALL', cargos: [], ejecutivos: [] },
+            ejecFilters: { zona: 'ALL', sucursal: 'ALL', cargos: [], ejecutivos: [], trxMode: 'WITH_TRX' },
             ejecSort: { key: null, dir: 'desc', type: 'number' },
             selectedEjecKey: null
         };
@@ -2886,13 +2894,17 @@
                 `;
             }
 
-            const lineaCes = faltCes > 0
-                ? `<p class="text-xs sm:text-sm text-slate-800 dark:text-slate-100">Necesita realizar <strong>${formatInt(faltCes)} ${cesPlural}</strong> (sumando +${formatInt(faltCes)} trx., total ${formatInt(ejObj.nuevaTrxCes)} trx.) para llegar al 100% en <strong>cruce seg. Ces.</strong></p>`
-                : `<p class="text-xs sm:text-sm text-slate-800 dark:text-slate-100">Ya cumple al <strong>${formatPct(ejObj.cumpSegCes)}</strong> en <strong>cruce seg. Ces.</strong></p>`;
+            const lineaCes = ejObj.trxCes <= 0
+                ? `<p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Sin transacciones registradas en <strong>cruce seg. Ces.</strong> (0 TRX).</p>`
+                : (faltCes > 0
+                    ? `<p class="text-xs sm:text-sm text-slate-800 dark:text-slate-100">Necesita realizar <strong>${formatInt(faltCes)} ${cesPlural}</strong> (sumando +${formatInt(faltCes)} trx., total ${formatInt(ejObj.nuevaTrxCes)} trx.) para llegar al 100% en <strong>cruce seg. Ces.</strong></p>`
+                    : `<p class="text-xs sm:text-sm text-slate-800 dark:text-slate-100">Ya cumple al <strong>${formatPct(ejObj.cumpSegCes)}</strong> en <strong>cruce seg. Ces.</strong></p>`);
 
-            const lineaDesg = faltDesg > 0
-                ? `<p class="text-xs sm:text-sm text-slate-800 dark:text-slate-100">Necesita realizar <strong>${formatInt(faltDesg)} ${desgPlural}</strong> (sumando +${formatInt(faltDesg)} trx., total ${formatInt(ejObj.nuevaTrxDesg)} trx.) para llegar al 100% en <strong>cruce seg. desg.</strong></p>`
-                : `<p class="text-xs sm:text-sm text-slate-800 dark:text-slate-100">Ya cumple al <strong>${formatPct(ejObj.cumpSegDesg)}</strong> en <strong>cruce seg. desg.</strong></p>`;
+            const lineaDesg = ejObj.trxDesg <= 0
+                ? `<p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Sin transacciones registradas en <strong>cruce seg. desg.</strong> (0 TRX).</p>`
+                : (faltDesg > 0
+                    ? `<p class="text-xs sm:text-sm text-slate-800 dark:text-slate-100">Necesita realizar <strong>${formatInt(faltDesg)} ${desgPlural}</strong> (sumando +${formatInt(faltDesg)} trx., total ${formatInt(ejObj.nuevaTrxDesg)} trx.) para llegar al 100% en <strong>cruce seg. desg.</strong></p>`
+                    : `<p class="text-xs sm:text-sm text-slate-800 dark:text-slate-100">Ya cumple al <strong>${formatPct(ejObj.cumpSegDesg)}</strong> en <strong>cruce seg. desg.</strong></p>`);
 
             return `
                 <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1">
@@ -3101,7 +3113,7 @@
         function renderEjecutivosTab() {
             renderPeriodAcrossAllTabs();
             updateEjecSortIndicators();
-            const { zona, sucursal, cargos, ejecutivos } = AppState.ejecFilters;
+            const { zona, sucursal, cargos, ejecutivos, trxMode } = AppState.ejecFilters;
             const cargoSet = new Set(cargos || []);
             const ejSet = new Set(ejecutivos || []);
 
@@ -3113,7 +3125,10 @@
             );
 
             const aggregated = aggregateEjecutivosByNombre(filteredRaw);
-            const list = sortEjecutivosList(aggregated);
+            const filteredByTrx = trxMode === 'WITH_TRX'
+                ? aggregated.filter(v => (v.trxCes + v.trxDesg + v.trxOfertaAvSav) >= 1)
+                : aggregated;
+            const list = sortEjecutivosList(filteredByTrx);
 
             if (AppState.selectedEjecKey && !list.some(v => v.key === AppState.selectedEjecKey)) {
                 AppState.selectedEjecKey = null;
@@ -3297,15 +3312,22 @@
                     ejTargetBadge.textContent = `${ejSet.size} Ejecutivos Seleccionados`;
                     ejLecturaContainer.innerHTML = list.map(v => buildLecturaEjecutivaForEjecutivo(v)).join('');
                 } else {
+                    const conTrxTarjeta = trxMode === 'WITH_TRX'
+                        ? list.filter(v => (v.trxCes + v.trxDesg) >= 1)
+                        : list;
                     const contextLabel = sucursal !== 'ALL'
-                        ? `Sucursal ${sucursal} • Selecciona un ejecutivo`
-                        : (zona !== 'ALL' ? `Zona ${zona} • Selecciona un ejecutivo` : 'Ejecutivos bajo meta • Selecciona una fila');
+                        ? `Sucursal ${sucursal} • ${conTrxTarjeta.length} ejecutivos`
+                        : (zona !== 'ALL' ? `Zona ${zona} • ${conTrxTarjeta.length} ejecutivos` : `Ejecutivos bajo meta (${conTrxTarjeta.length}) • Selecciona una fila`);
                     ejTargetBadge.textContent = contextLabel;
-                    const underMeta = [...list]
-                        .filter(v => v.cumpSegCes < 100 || v.cumpSegDesg < 100)
-                        .sort((a, b) => (a.cumpSegCes + a.cumpSegDesg) - (b.cumpSegCes + b.cumpSegDesg));
-                    const displayList = (underMeta.length > 0 ? underMeta : list).slice(0, 10);
-                    ejLecturaContainer.innerHTML = displayList.map(v => buildLecturaEjecutivaForEjecutivo(v)).join('');
+                    if (conTrxTarjeta.length === 0) {
+                        ejLecturaContainer.innerHTML = `<p class="text-slate-400">No hay ejecutivos con transacciones de tarjeta (≥ 1 TRX) en la selección actual.</p>`;
+                    } else {
+                        const underMeta = [...conTrxTarjeta]
+                            .filter(v => (v.trxCes > 0 && v.cumpSegCes < 100) || (v.trxDesg > 0 && v.cumpSegDesg < 100))
+                            .sort((a, b) => (a.cumpSegCes + a.cumpSegDesg) - (b.cumpSegCes + b.cumpSegDesg));
+                        const displayList = (underMeta.length > 0 ? underMeta : conTrxTarjeta).slice(0, 10);
+                        ejLecturaContainer.innerHTML = displayList.map(v => buildLecturaEjecutivaForEjecutivo(v)).join('');
+                    }
                 }
             }
 
@@ -3322,12 +3344,19 @@
                     avSavTargetBadge.textContent = `${ejSet.size} Ejecutivos • Meta 65% AV+SAV`;
                     avSavLecturaContainer.innerHTML = list.map(v => buildLecturaEjecutivaAvSav(v)).join('');
                 } else {
-                    avSavTargetBadge.textContent = `Meta Cruce AV+SAV: 65% (${list.length} ejecutivos)`;
-                    const below65 = [...list]
-                        .filter(v => v.cruceAvSav < META_CRUCE_AVSAV)
-                        .sort((a, b) => a.cruceAvSav - b.cruceAvSav);
-                    const listAvSav = (below65.length > 0 ? below65 : list).slice(0, 12);
-                    avSavLecturaContainer.innerHTML = listAvSav.map(v => buildLecturaEjecutivaAvSav(v)).join('');
+                    const conTrxAvSav = trxMode === 'WITH_TRX'
+                        ? list.filter(v => v.trxOfertaAvSav >= 1)
+                        : list;
+                    avSavTargetBadge.textContent = `Meta Cruce AV+SAV: 65% (${conTrxAvSav.length} ejecutivos${trxMode === 'WITH_TRX' ? ' con ≥ 1 TRX' : ''})`;
+                    if (conTrxAvSav.length === 0) {
+                        avSavLecturaContainer.innerHTML = `<p class="text-slate-400">No hay ejecutivos con transacciones de AV+SAV (≥ 1 TRX) en la selección actual.</p>`;
+                    } else {
+                        const below65 = [...conTrxAvSav]
+                            .filter(v => v.cruceAvSav < META_CRUCE_AVSAV)
+                            .sort((a, b) => a.cruceAvSav - b.cruceAvSav);
+                        const listAvSav = (below65.length > 0 ? below65 : conTrxAvSav).slice(0, 12);
+                        avSavLecturaContainer.innerHTML = listAvSav.map(v => buildLecturaEjecutivaAvSav(v)).join('');
+                    }
                 }
             }
         }
@@ -3533,8 +3562,15 @@
                 }
             });
 
+            document.getElementById('ej-filter-trx').addEventListener('change', (e) => {
+                AppState.ejecFilters.trxMode = e.target.value;
+                AppState.selectedEjecKey = null;
+                renderEjecutivosTab();
+            });
+
             document.getElementById('ej-btn-clear-filter').addEventListener('click', () => {
-                AppState.ejecFilters = { zona: 'ALL', sucursal: 'ALL', cargos: [], ejecutivos: [] };
+                AppState.ejecFilters = { zona: 'ALL', sucursal: 'ALL', cargos: [], ejecutivos: [], trxMode: 'WITH_TRX' };
+                document.getElementById('ej-filter-trx').value = 'WITH_TRX';
                 AppState.ejecSort = { key: null, dir: 'desc', type: 'number' };
                 AppState.selectedEjecKey = null;
                 populateEjecFilters();
